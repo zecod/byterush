@@ -13,7 +13,7 @@ with its own key, so the store build has a different id, assigned at the first u
 as *Item ID* in the dashboard. The app's bridge accepts both (`EXTENSION_IDS` in
 [`src-tauri/src/bridge.rs`](../src-tauri/src/bridge.rs)), the website's setup page asks both
 (`EXTENSION_IDS` in `lib/site.ts` of byterush-frontend), and the store id is what the app
-and the site link to (`STORE_ID` in [`src/api.ts`](../src/api.ts) and in `lib/site.ts` of
+and the site link to (`STORE_ID`, `hbchgmilklokpodkcjofbljjoalifpkc`, in [`src/api.ts`](../src/api.ts) and in `lib/site.ts` of
 byterush-frontend). The listing's address is `https://chromewebstore.google.com/detail/<Item ID>`.
 
 ## The package

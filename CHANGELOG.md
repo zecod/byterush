@@ -23,6 +23,8 @@ entries for people who use Byterush, not for people who read the diff.
   (ISO, MP4, PDF) as a tile, and the speed is large at the bottom left with its last minute.
 - The browser extension's popup says in words what happened to each recent download: sent to
   Byterush, kept in the browser and why, or failed.
+- The extension setup guide opens the Chrome Web Store. Loading the extension from a folder is
+  still there for browsers without access to the store.
 
 ## [0.3.4] - 2026-11-13
 

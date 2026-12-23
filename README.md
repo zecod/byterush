@@ -151,7 +151,7 @@ The extension in [`extension/`](extension) hands browser downloads to the app.
 </table>
 
 1. Install and start Byterush.
-2. Add the extension from the **[Chrome Web Store](https://chromewebstore.google.com/detail/STORE_ID_TODO)**. Chrome, Brave and Vivaldi install it directly; Edge first asks to *allow extensions from other stores*; Opera needs its *Install Chrome extensions* add-on.
+2. Add the extension from the **[Chrome Web Store](https://chromewebstore.google.com/detail/hbchgmilklokpodkcjofbljjoalifpkc)**. Chrome, Brave and Vivaldi install it directly; Edge first asks to *allow extensions from other stores*; Opera needs its *Install Chrome extensions* add-on.
 3. Pin it, and to catch private windows too: **Details → Allow in Incognito**.
 
 In Byterush, **Settings → Browser → Set up the extension** has the same steps with a button to the store, and says “Connected” once the extension checks in; until then, the main window suggests it. The [setup page](https://byterush.xyz/setup) checks live that the extension is loaded and reaches the app, and lists why a download can stay in the browser.
