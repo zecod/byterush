@@ -10,6 +10,8 @@ entries for people who use Byterush, not for people who read the diff.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-23
+
 ### Added
 
 - A button in the top bar switches between the light and the dark theme.
@@ -195,7 +197,8 @@ entries for people who use Byterush, not for people who read the diff.
 - Browser extension for Chrome and Edge that hands downloads over to the app together with the
   browser session (cookies, user-agent, referer).
 
-[Unreleased]: https://github.com/zecod/byterush/compare/v0.3.4...HEAD
+[Unreleased]: https://github.com/zecod/byterush/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/zecod/byterush/compare/v0.3.4...v0.4.0
 [0.3.4]: https://github.com/zecod/byterush/compare/v0.3.3...v0.3.4
 [0.3.3]: https://github.com/zecod/byterush/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/zecod/byterush/compare/v0.3.1...v0.3.2
