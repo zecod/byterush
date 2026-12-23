@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Loading03Icon } from "@hugeicons/core-free-icons";
 import type { Download } from "../api";
-import { api, formatBytes } from "../api";
+import { api, formatBytes, sentence } from "../api";
 import { Icon } from "./icons";
 import { Modal } from "./Modal";
 
@@ -35,25 +35,25 @@ export function RefreshDialog({ download, onClose, onDone }: Props) {
   };
 
   return (
-    <Modal title="update link" onClose={onClose} width={520}>
+    <Modal title="Update the link" onClose={onClose} width={520}>
       <form onSubmit={submit}>
         <p className="hint">
           Paste a fresh link to <b>{download.file_name}</b>. Byterush checks it is the same file ({formatBytes(download.size)}) and
           continues from {pct}%. Starting the download again in the browser does the same on its own.
         </p>
         <label className="field">
-          <span>new address</span>
+          <span>New address</span>
           <input autoFocus value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://…" spellCheck={false} />
         </label>
-        {error && <p className="error-text">[!] {error}</p>}
+        {error && <p className="error-text">{sentence(error)}</p>}
         <div className="modal-actions">
           <button type="button" className="btn ghost" onClick={onClose}>
-            cancel
+            Cancel
           </button>
           <div className="spacer" />
           <button type="submit" className="btn primary" disabled={!url.trim() || busy}>
             {busy && <Icon icon={Loading03Icon} size={14} className="spin" />}
-            update & resume
+            Update and resume
           </button>
         </div>
       </form>

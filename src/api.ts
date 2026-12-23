@@ -214,14 +214,14 @@ export function formatDate(ms: number): string {
 }
 
 export const statusLabel: Record<Status, string> = {
-  queued: "queued",
-  connecting: "connecting",
-  waiting: "waiting for you",
-  downloading: "downloading",
-  finishing: "finishing",
-  paused: "paused",
-  completed: "done",
-  error: "error",
+  queued: "Queued",
+  connecting: "Connecting",
+  waiting: "Waiting for you",
+  downloading: "Downloading",
+  finishing: "Finishing",
+  paused: "Paused",
+  completed: "Done",
+  error: "Error",
 };
 
 export const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.userAgent);
@@ -234,15 +234,26 @@ export const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(
 export const STORE_ID = "";
 export const STORE_URL = STORE_ID ? `https://chromewebstore.google.com/detail/${STORE_ID}` : "";
 
-/** Shortcut label in the platform's style: "⌘N" on macOS, "ctrl+n" elsewhere. */
-export const shortcut = (key: string) => (isMac ? `⌘${key.toUpperCase()}` : `ctrl+${key.toLowerCase()}`);
+/** Shortcut label in the platform's style: "⌘N" on macOS, "Ctrl+N" elsewhere. */
+export const shortcut = (key: string) => (isMac ? `⌘${key.toUpperCase()}` : `Ctrl+${key.toUpperCase()}`);
 
-/** "rebuilding 45%" / "moving 12%" while a finished download is written into place. */
+/** "Rebuilding 45%" / "Moving 12%" while a finished download is written into place. */
 export function finishingLabel(d: Download): string | null {
   const f = d.finishing;
   if (d.status !== "finishing") return null;
-  if (!f || !f.total) return "finishing";
-  return `${f.stage} ${Math.floor((f.done / f.total) * 100)}%`;
+  if (!f || !f.total) return "Finishing";
+  return `${f.stage === "moving" ? "Moving" : "Rebuilding"} ${Math.floor((f.done / f.total) * 100)}%`;
+}
+
+/** Up to four letters for the file's tile, "ISO", "MP4"; "" when the name has no short extension. */
+export function extension(name: string): string {
+  const m = name.match(/\.([a-z0-9]{1,4})$/i);
+  return m ? m[1].toUpperCase() : "";
+}
+
+/** The engine's messages start in lower case ("the link has expired"): as a sentence of their own. */
+export function sentence(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 export function progress(d: Download): number | null {

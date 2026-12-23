@@ -1,8 +1,8 @@
 // Draws docs/benchmarks.json as horizontal bar charts for the README, one SVG per GitHub theme.
 // usage: node scripts/bench-chart.mjs   (writes docs/media/benchmark-light.svg and -dark.svg)
 //
-// Colors were validated with the dataviz palette checks (lightness band, chroma, colorblind
-// separation, contrast) on white and on GitHub's dark surface.
+// The brand's orange for Byterush, a warm grey for the browser. Every bar also carries its name and
+// time, so nothing depends on the colours.
 import fs from "node:fs";
 import path from "node:path";
 
@@ -10,8 +10,8 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
 const data = JSON.parse(fs.readFileSync(path.join(root, "docs/benchmarks.json"), "utf8"));
 
 const THEMES = {
-  light: { surface: "#ffffff", text: "#1f2328", muted: "#59636e", grid: "#d1d9e0", browser: "#3d7cc9", byterush: "#7d8710" },
-  dark: { surface: "#0d1117", text: "#f0f6fc", muted: "#9198a1", grid: "#3d444d", browser: "#4f8fdc", byterush: "#949d18" },
+  light: { surface: "#ffffff", text: "#1f2328", muted: "#59636e", grid: "#d1d9e0", browser: "#8c867b", byterush: "#ff5314" },
+  dark: { surface: "#0d1117", text: "#f0f6fc", muted: "#9198a1", grid: "#3d444d", browser: "#8c867b", byterush: "#ff5314" },
 };
 
 const avg = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
@@ -31,7 +31,7 @@ function chart(theme) {
   const barH = 20;
   const rowH = 34;
   const panelGap = 34;
-  const font = `font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"`;
+  const font = `font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif"`;
   let y = 72;
   const parts = [];
   // legend (two series: always present, and every bar is labelled too)

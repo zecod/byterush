@@ -18,12 +18,12 @@ export class ErrorBoundary extends Component<Props, { error: Error | null }> {
     if (!this.state.error) return this.props.children;
     return (
       <div className="error-boundary">
-        <span className="error-text">[!] the {this.props.area} view hit an error: {this.state.error.message}</span>
+        <span className="error-text">The {this.props.area} view hit an error: {this.state.error.message}</span>
         <button className="btn" onClick={() => this.setState({ error: null })}>
-          retry
+          Try again
         </button>
         <button className="btn ghost" onClick={() => location.reload()}>
-          reload window
+          Reload the window
         </button>
       </div>
     );
