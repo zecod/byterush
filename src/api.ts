@@ -227,11 +227,10 @@ export const statusLabel: Record<Status, string> = {
 export const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.userAgent);
 
 /**
- * The extension's item id on the Chrome Web Store, "" until the listing exists (the store assigns
- * it at the first upload; see docs/CHROME_WEB_STORE.md). Without it the setup guide shows the
- * folder steps only.
+ * The extension's item id on the Chrome Web Store (see docs/CHROME_WEB_STORE.md). Without it ("")
+ * the setup guide shows the folder steps only.
  */
-export const STORE_ID = "";
+export const STORE_ID = "hbchgmilklokpodkcjofbljjoalifpkc";
 export const STORE_URL = STORE_ID ? `https://chromewebstore.google.com/detail/${STORE_ID}` : "";
 
 /** Shortcut label in the platform's style: "⌘N" on macOS, "Ctrl+N" elsewhere. */
