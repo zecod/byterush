@@ -24,7 +24,7 @@ function useSegmentSpeeds(segments: Segment[]) {
   return speeds.current;
 }
 
-/** The file as a strip: one block per segment filling up, orange while it downloads, indigo once done. */
+/** The file as a strip: one pipe with a stretch per segment filling up, orange while it downloads, indigo once done. */
 function SegmentMap({ d, speeds }: { d: Download; speeds: number[] }) {
   const total = d.size ?? 0;
   if (!total || d.segments.length === 0) {
@@ -32,7 +32,7 @@ function SegmentMap({ d, speeds }: { d: Download; speeds: number[] }) {
   }
   const running = d.status === "downloading";
   return (
-    <div className="segment-map">
+    <div className={`segment-map ${d.segments.length > 40 ? "many" : ""}`}>
       {d.segments.map((s, i) => {
         const len = s.end - s.start;
         const filled = len > 0 ? (s.downloaded / len) * 100 : 100;

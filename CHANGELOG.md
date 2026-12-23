@@ -18,8 +18,10 @@ entries for people who use Byterush, not for people who read the diff.
 
 ### Changed
 
-- Byterush has a new look: a new logo, a new typeface and new colours in the app, the browser
-  extension and on the website. Orange means downloading, indigo means done, red is only for
+- Byterush has a new look, drawn in pencil on paper (chalk in the dark theme), with a new logo and
+  a new typeface in the app, the browser extension and on the website. Downloads run through pipes:
+  parts move down to the speed at the bottom left while something downloads, and a file shows as one
+  pipe with a stretch for each part. Orange means downloading, indigo means done, red is only for
   errors. Text and buttons are larger, and the labels are written in plain sentences.
 - The toolbar names its buttons: Add link, Pause, Resume, Delete. Each file shows its type
   (ISO, MP4, PDF) as a tile, and the speed is large at the bottom left with its last minute.

@@ -6,7 +6,7 @@ import { Alert02Icon, CheckmarkCircle02Icon, FolderOpenIcon, Loading03Icon } fro
 import type { DiskSpace, Download, Settings } from "../api";
 import { api, formatBytes, sentence } from "../api";
 import { FileTile, Icon } from "./icons";
-import { Mark } from "./Logo";
+import { Logo } from "./Logo";
 
 const CONNECTION_CHOICES = [1, 2, 4, 6, 8, 12, 16, 24, 32];
 
@@ -183,8 +183,8 @@ export function ConfirmWindow() {
   return (
     <div className="confirm-window">
       <header className="confirm-head">
-        <Mark size={22} />
-        <span>New download</span>
+        <Logo size={30} />
+        <span className="confirm-title">New download</span>
         <span className="confirm-from" title={download.url}>
           from {host(download.url)}
         </span>

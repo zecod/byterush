@@ -1,25 +1,28 @@
 /*
- * Byterush: orange is downloading, indigo is done, red is only for errors. Round paper panels on a
- * warm grey ground, one typeface (Archivo). Text on orange is always ink.
+ * Byterush: a pencil drawing on paper, chalk on ink in the dark theme. Cards have a pencilled edge
+ * and everything that fills up is a pipe. Orange is downloading, indigo is done, red is only for
+ * errors. One typeface (Archivo). Text on orange is always ink. The drawings: branding/art.
  */
 :root {
-  --bg: #e5e3dc;
-  --panel: #f8f6f1;
-  --ink: #100d0b;
-  --mute: #57524a;
-  --line: #d8d4ca;
-  --track: #dcd8cd;
-  --hover: #edeae2;
-  --sel: #ffe2d5;
-  --sel-done: #e4e1fb;
+  --bg: #fbfaf7;
+  --panel: #ffffff;
+  --ink: #15120f;
+  --mute: #5c564e;
+  --line: #d9d4c9;
+  --track: #efece5;
+  --hover: #f5f3ed;
+  --sel: #ffeae0;
+  --sel-done: #eceafd;
   --done: #4a3fe0;
-  --solid: #100d0b;
-  --solid-hover: #352f2a;
-  --onsolid: #f8f6f1;
+  --solid: #15120f;
+  --solid-hover: #3b342e;
+  --onsolid: #ffffff;
   --err: #c4261d;
   --orange: #ff5314;
   --orange-dark: #d93f06;
-  --on-orange: #100d0b;
+  --on-orange: #15120f;
+  --pencil: #26221e;
+  --frame: url("./assets/frameInk.webp");
   --shadow: 0 24px 60px rgba(16, 13, 11, 0.28);
   --font: "Archivo Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
@@ -32,40 +35,44 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #100d0b;
-    --panel: #1e1a17;
-    --ink: #f8f6f1;
-    --mute: #b5aea3;
-    --line: #352f2a;
-    --track: #3b342e;
-    --hover: #28231f;
-    --sel: #3d2116;
-    --sel-done: #2a2650;
+    --bg: #15120f;
+    --panel: #1b1714;
+    --ink: #f6f3ec;
+    --mute: #b9b3a8;
+    --line: #3a332d;
+    --track: #2b2622;
+    --hover: #241f1b;
+    --sel: #3a2017;
+    --sel-done: #282448;
     --done: #8b83ff;
-    --solid: #f8f6f1;
+    --solid: #f6f3ec;
     --solid-hover: #ffffff;
-    --onsolid: #100d0b;
+    --onsolid: #15120f;
     --err: #ff7a6e;
+    --pencil: #cfc8bb;
+    --frame: url("./assets/frameChalk.webp");
     --shadow: 0 24px 70px rgba(0, 0, 0, 0.7);
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #100d0b;
-  --panel: #1e1a17;
-  --ink: #f8f6f1;
-  --mute: #b5aea3;
-  --line: #352f2a;
-  --track: #3b342e;
-  --hover: #28231f;
-  --sel: #3d2116;
-  --sel-done: #2a2650;
+  --bg: #15120f;
+  --panel: #1b1714;
+  --ink: #f6f3ec;
+  --mute: #b9b3a8;
+  --line: #3a332d;
+  --track: #2b2622;
+  --hover: #241f1b;
+  --sel: #3a2017;
+  --sel-done: #282448;
   --done: #8b83ff;
-  --solid: #f8f6f1;
+  --solid: #f6f3ec;
   --solid-hover: #ffffff;
-  --onsolid: #100d0b;
+  --onsolid: #15120f;
   --err: #ff7a6e;
+  --pencil: #cfc8bb;
+  --frame: url("./assets/frameChalk.webp");
   --shadow: 0 24px 70px rgba(0, 0, 0, 0.7);
   color-scheme: dark;
 }
@@ -142,6 +149,29 @@ code {
   }
 }
 
+/* a sheet with a pencilled edge */
+nav,
+.speed-card,
+.list-panel,
+.details,
+.modal::after,
+.confirm-body,
+.error-boundary {
+  border: 1px solid transparent;
+  border-radius: var(--round);
+  border-image: var(--frame) 40 / 20px / 1.5px round;
+  background: var(--panel);
+}
+
+/* over its buttons, which stick to the bottom edge */
+.modal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: none;
+  pointer-events: none;
+}
+
 kbd {
   font: inherit;
   font-size: var(--fs-small);
@@ -152,9 +182,9 @@ kbd {
 .app {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
   height: 100%;
-  padding: 10px;
+  padding: 12px;
 }
 
 .topbar {
@@ -210,8 +240,8 @@ kbd {
 }
 
 .wordmark {
-  font-weight: 850;
-  font-stretch: 118%;
+  font-weight: 800;
+  font-stretch: 112%;
   font-size: 20px;
   letter-spacing: -0.02em;
 }
@@ -229,7 +259,8 @@ kbd {
   gap: 10px;
   height: 44px;
   padding: 0 14px;
-  border-radius: 12px;
+  border: 1.5px solid var(--pencil);
+  border-radius: 13px;
   background: var(--panel);
 }
 
@@ -260,7 +291,8 @@ input::placeholder {
 .topbar .icon-btn {
   width: 44px;
   height: 44px;
-  border-radius: 12px;
+  border: 1.5px solid var(--pencil);
+  border-radius: 13px;
   background: var(--panel);
 }
 
@@ -270,10 +302,10 @@ input::placeholder {
   gap: 8px;
   height: 44px;
   padding: 0 16px;
-  border: 0;
-  border-radius: 12px;
+  border: 1.5px solid var(--pencil);
+  border-radius: 13px;
   background: var(--panel);
-  font-weight: 650;
+  font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
 }
@@ -284,16 +316,19 @@ input::placeholder {
 }
 
 .chip.on {
+  border-color: var(--solid);
   background: var(--solid);
   color: var(--onsolid);
 }
 
 .chip.update-chip {
+  border-color: var(--done);
   background: var(--done);
   color: var(--onsolid);
 }
 
 .chip.update-chip.failed {
+  border-color: var(--err);
   background: var(--panel);
   color: var(--err);
 }
@@ -302,7 +337,7 @@ input::placeholder {
   flex: 1;
   display: grid;
   grid-template-columns: 224px minmax(0, 1fr);
-  gap: 8px;
+  gap: 12px;
   min-height: 0;
 }
 
@@ -310,20 +345,17 @@ input::placeholder {
 .sidebar {
   display: flex;
   flex-direction: column;
-  gap: 8px;
   min-height: 0;
 }
 
 nav {
-  flex: 1;
+  flex: 0 1 auto;
   min-height: 0;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 10px;
-  border-radius: var(--round);
-  background: var(--panel);
+  padding: 9px;
 }
 
 .nav-heading {
@@ -341,7 +373,7 @@ nav {
   justify-content: space-between;
   gap: 8px;
   width: 100%;
-  min-height: 36px;
+  min-height: 35px;
   padding: 0 12px;
   border: 0;
   border-radius: 10px;
@@ -365,52 +397,99 @@ nav {
   font-size: var(--fs-small);
 }
 
+/* the pipes between the menu and the speed: parts run down them while something downloads */
+.flow {
+  position: relative;
+  flex: 1 0 34px;
+  width: 124px;
+  margin: -1px auto;
+  overflow: hidden;
+}
+
+.flow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--pencil);
+  -webkit-mask: url("./assets/pipesTall.webp") center bottom / 124px 900px;
+  mask: url("./assets/pipesTall.webp") center bottom / 124px 900px;
+}
+
+.flow svg {
+  position: absolute;
+  left: 0;
+  top: -400px;
+  width: 100%;
+  height: calc(100% + 400px);
+  animation: flow 2.4s linear infinite;
+}
+
+.flow pattern rect {
+  fill: var(--orange);
+  stroke: var(--pencil);
+  stroke-width: 1.3;
+}
+
+@keyframes flow {
+  to {
+    transform: translateY(400px);
+  }
+}
+
 .speed-card {
   flex: none;
-  padding: 16px 18px 14px;
-  border-radius: var(--round);
-  background: var(--orange);
-  color: var(--on-orange);
+  padding: 14px 16px 12px;
   font-size: var(--fs-small);
-  font-weight: 650;
+  color: var(--mute);
 }
 
 .speed-value {
   display: flex;
   align-items: baseline;
   gap: 6px;
-  font-weight: 900;
-  font-stretch: 108%;
-  font-size: 46px;
-  line-height: 1.05;
-  letter-spacing: -0.04em;
+  color: var(--ink);
+  font-weight: 750;
+  font-size: 42px;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
 }
 
 .speed-value span {
-  font-weight: 700;
-  font-stretch: 100%;
-  font-size: 18px;
+  font-weight: 600;
+  font-size: 17px;
   letter-spacing: 0;
 }
 
 .sparkline {
   display: block;
   width: 100%;
-  height: auto;
-  margin-top: 10px;
+  height: 46px;
+  margin-top: 6px;
+  overflow: visible;
 }
 
-.sparkline line {
-  stroke: var(--on-orange);
-  stroke-width: 5.4;
+.sparkline .area {
+  fill: var(--orange);
+}
+
+.sparkline path:not(.area) {
+  fill: none;
+  stroke: var(--pencil);
+  stroke-width: 1.7;
+  stroke-linejoin: round;
   stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.sparkline .again {
+  opacity: 0.45;
 }
 
 /* ---------- main ---------- */
 .main {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
   min-width: 0;
   min-height: 0;
 }
@@ -421,8 +500,6 @@ nav {
   flex-direction: column;
   min-height: 0;
   padding: 10px 10px 4px;
-  border-radius: var(--round);
-  background: var(--panel);
 }
 
 .toolbar {
@@ -452,10 +529,10 @@ nav {
   gap: 8px;
   height: 40px;
   padding: 0 16px;
-  border: 0;
+  border: 1.5px solid var(--pencil);
   border-radius: var(--round-control);
-  background: var(--bg);
-  font-weight: 650;
+  background: var(--panel);
+  font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
 }
@@ -465,14 +542,15 @@ nav {
 }
 
 .btn:disabled {
-  opacity: 0.45;
+  opacity: 0.4;
   cursor: default;
 }
 
 .btn.primary {
+  border-color: var(--solid);
   background: var(--solid);
   color: var(--onsolid);
-  font-weight: 750;
+  font-weight: 700;
 }
 
 .btn.primary:hover:not(:disabled) {
@@ -485,6 +563,7 @@ nav {
 }
 
 .btn.ghost {
+  border-color: transparent;
   background: transparent;
 }
 
@@ -493,6 +572,7 @@ nav {
 }
 
 .btn.danger {
+  border-color: var(--err);
   background: var(--err);
   color: var(--onsolid);
 }
@@ -560,8 +640,7 @@ nav {
   content: "";
   position: absolute;
   inset: auto 10px 0;
-  height: 1px;
-  background: var(--line);
+  border-top: 1.5px dashed var(--line);
 }
 
 .row:not(.head):hover {
@@ -640,9 +719,10 @@ nav {
   place-items: center;
   width: 38px;
   height: 38px;
+  border: 1.5px solid var(--pencil);
   border-radius: 10px;
-  background: var(--track);
-  font-weight: 800;
+  background: var(--panel);
+  font-weight: 750;
   font-stretch: 80%;
   font-size: 13px;
 }
@@ -651,6 +731,7 @@ nav {
 .row.status-connecting .file-tile,
 .probe-card.ready .file-tile,
 .confirm-file .file-tile {
+  border-color: var(--on-orange);
   background: var(--orange);
   color: var(--on-orange);
 }
@@ -661,15 +742,13 @@ nav {
   gap: 5px;
 }
 
+/* a pipe: what fills up lies inside its walls */
 .progress {
-  height: 12px;
-  border-radius: 4px;
-  background: var(--track);
+  height: 13px;
+  border: 1.5px solid var(--pencil);
+  border-radius: 7px;
+  background: var(--panel);
   overflow: hidden;
-}
-
-.row.selected .progress {
-  background: color-mix(in srgb, var(--track) 70%, var(--panel));
 }
 
 .progress-fill {
@@ -736,11 +815,10 @@ nav {
 }
 
 .empty h2 {
-  margin: 14px 0 0;
-  font-weight: 850;
-  font-stretch: 108%;
-  font-size: 26px;
-  letter-spacing: -0.03em;
+  margin: 10px 0 0;
+  font-weight: 700;
+  font-size: 27px;
+  letter-spacing: -0.035em;
 }
 
 .empty p {
@@ -749,14 +827,16 @@ nav {
   color: var(--mute);
 }
 
-.empty-icon {
-  display: grid;
-  place-items: center;
-  width: 72px;
-  height: 72px;
-  border-radius: 20px;
-  background: var(--orange);
-  color: var(--on-orange);
+/* the pipes, and a crate with nothing in it */
+.empty-art {
+  flex: 0 1 250px;
+  width: 420px;
+  max-width: 100%;
+  min-height: 0;
+  margin-top: -40px;
+  background: var(--pencil);
+  -webkit-mask: url("./assets/crate.webp") center bottom / 420px 250px no-repeat;
+  mask: url("./assets/crate.webp") center bottom / 420px 250px no-repeat;
 }
 
 /* ---------- details ---------- */
@@ -767,8 +847,6 @@ nav {
   gap: 12px;
   height: 296px;
   padding: 14px 18px 12px;
-  border-radius: var(--round);
-  background: var(--panel);
 }
 
 .details-head {
@@ -787,11 +865,10 @@ nav {
 }
 
 .details-title {
-  font-weight: 800;
-  font-stretch: 106%;
+  font-weight: 700;
   font-size: 20px;
   line-height: 1.2;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -814,19 +891,32 @@ nav {
   font-weight: 700;
 }
 
-/* the file as blocks, one per part */
-.segment-map {
+/* the file as one pipe, a stretch for every part */
+.segment-map,
+.finishing-bar {
   position: relative;
   flex: none;
   height: 44px;
+  border: 2px solid var(--pencil);
+  border-radius: 22px;
+  background: var(--panel);
+  overflow: hidden;
+}
+
+/* the round of the pipe: a lit stripe and a shaded side, over what fills it */
+.segment-map::after,
+.finishing-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 12%, rgba(255, 255, 255, 0.2) 18% 30%, transparent 36% 74%, rgba(21, 18, 15, 0.13) 80%);
+  pointer-events: none;
 }
 
 .segment-map.empty-map {
   display: grid;
   place-items: center;
-  border-radius: 8px;
-  background: var(--track);
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .segment-map.empty-map.complete {
@@ -840,11 +930,16 @@ nav {
   bottom: 0;
 }
 
+.segment + .segment {
+  border-left: 1.5px solid var(--pencil);
+}
+
+.segment-map.many .segment + .segment {
+  border-left-width: 1px;
+}
+
 .segment-box {
-  width: max(calc(100% - 3px), 1px);
   height: 100%;
-  border-radius: 5px;
-  background: var(--track);
   overflow: hidden;
 }
 
@@ -872,13 +967,6 @@ nav {
   display: flex;
   justify-content: space-between;
   font-weight: 650;
-}
-
-.finishing-bar {
-  height: 44px;
-  border-radius: 8px;
-  background: var(--track);
-  overflow: hidden;
 }
 
 .finishing-bar div {
@@ -963,7 +1051,7 @@ nav {
 }
 
 .segment-row {
-  border-top: 1px solid var(--line);
+  border-top: 1.5px dashed var(--line);
 }
 
 .segment-row.active {
@@ -976,12 +1064,12 @@ nav {
 
 .mini-bar {
   display: inline-block;
-  width: 48px;
-  height: 8px;
+  width: 50px;
+  height: 10px;
   margin-right: 8px;
   vertical-align: middle;
-  border-radius: 3px;
-  background: var(--track);
+  border: 1.5px solid var(--pencil);
+  border-radius: 5px;
   overflow: hidden;
 }
 
@@ -1002,8 +1090,8 @@ nav {
 
 .details-toggle {
   flex: none;
-  padding: 11px;
-  border: 0;
+  padding: 10px;
+  border: 1.5px solid var(--pencil);
   border-radius: var(--round);
   background: var(--panel);
   font-weight: 650;
@@ -1026,11 +1114,12 @@ nav {
 }
 
 .modal {
+  position: relative;
   display: flex;
   flex-direction: column;
   max-width: calc(100vw - 32px);
   max-height: calc(100vh - 40px);
-  border-radius: 22px;
+  border-radius: var(--round);
   background: var(--panel);
   box-shadow: var(--shadow);
   overflow: hidden;
@@ -1060,11 +1149,10 @@ nav {
 
 .modal-head h2 {
   margin: 0;
-  font-weight: 850;
-  font-stretch: 108%;
-  font-size: 24px;
+  font-weight: 700;
+  font-size: 25px;
   line-height: 1.15;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
 }
 
 .modal-body {
@@ -1108,9 +1196,10 @@ nav {
 .segmented {
   display: flex;
   gap: 4px;
-  padding: 4px;
+  padding: 3px;
+  border: 1.5px solid var(--pencil);
   border-radius: 13px;
-  background: var(--bg);
+  background: var(--panel);
 }
 
 .tabs button,
@@ -1175,7 +1264,7 @@ nav {
   min-width: 0;
   height: 42px;
   padding: 0 12px;
-  border: 2px solid var(--line);
+  border: 1.5px solid var(--pencil);
   border-radius: var(--round-control);
   background-color: var(--panel);
 }
@@ -1185,6 +1274,7 @@ nav {
 .check-line input:focus,
 .check-line select:focus {
   border-color: var(--done);
+  box-shadow: 0 0 0 1.5px var(--done);
   outline: none;
 }
 
@@ -1296,6 +1386,7 @@ select option {
   min-height: 78px;
   padding: 14px 16px;
   border-radius: 14px;
+  border: 1.5px solid var(--line);
   background: var(--bg);
 }
 
@@ -1360,6 +1451,7 @@ select option {
   gap: 4px;
   padding: 14px 16px;
   border-radius: 14px;
+  border: 1.5px solid var(--line);
   background: var(--bg);
   overflow: hidden;
 }
@@ -1379,15 +1471,14 @@ select option {
 
 .settings h3 {
   margin: 18px 0 0;
-  font-weight: 800;
-  font-stretch: 106%;
-  font-size: 19px;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.03em;
 }
 
 .settings > h3:not(:first-child) {
   padding-top: 18px;
-  border-top: 1px solid var(--line);
+  border-top: 2px dashed var(--line);
 }
 
 .bridge-status {
@@ -1440,10 +1531,9 @@ select option {
   min-width: 206px;
   padding: 6px;
   border-radius: 14px;
+  border: 1.5px solid var(--pencil);
   background: var(--panel);
-  box-shadow:
-    var(--shadow),
-    0 0 0 1px var(--line);
+  box-shadow: var(--shadow);
   animation: fade 0.08s ease;
 }
 
@@ -1478,7 +1568,7 @@ select option {
 .context-menu hr {
   margin: 5px 8px;
   border: 0;
-  border-top: 1px solid var(--line);
+  border-top: 1.5px dashed var(--line);
 }
 
 .toasts {
@@ -1589,8 +1679,6 @@ body:has(.backdrop) .toasts:not(:has(.error)) {
   align-items: center;
   gap: 10px;
   padding: 14px 18px;
-  border-radius: var(--round);
-  background: var(--panel);
 }
 
 /* "New download" window: a browser hand-over waiting for the user's answer */
@@ -1612,24 +1700,20 @@ body:has(.backdrop) .toasts:not(:has(.error)) {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 13px 16px;
-  border-radius: 14px;
-  background: var(--orange);
-  color: var(--on-orange);
+  padding: 2px 6px 0;
 }
 
-.confirm-head > span:first-of-type {
-  font-weight: 850;
-  font-stretch: 112%;
-  font-size: 19px;
-  letter-spacing: -0.02em;
+.confirm-title {
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: -0.035em;
   white-space: nowrap;
 }
 
 .confirm-from {
   margin-left: auto;
+  color: var(--mute);
   font-size: var(--fs-small);
-  font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1641,8 +1725,6 @@ body:has(.backdrop) .toasts:not(:has(.error)) {
   flex-direction: column;
   gap: 16px;
   padding: 16px 18px 14px;
-  border-radius: 14px;
-  background: var(--panel);
 }
 
 .confirm-file {
@@ -1684,17 +1766,17 @@ body:has(.backdrop) .toasts:not(:has(.error)) {
 .disk-bar {
   display: flex;
   height: 14px;
-  border-radius: 5px;
-  background: var(--track);
+  border: 1.5px solid var(--pencil);
+  border-radius: 7px;
   overflow: hidden;
 }
 
 .disk-used {
-  background: var(--mute);
+  background: color-mix(in srgb, var(--mute) 45%, var(--panel));
 }
 
 .disk-file {
-  min-width: 3px;
+  min-width: 4px;
   background: var(--orange);
 }
 
@@ -1733,14 +1815,19 @@ body:has(.backdrop) .toasts:not(:has(.error)) {
 
 .split-bars {
   display: flex;
-  gap: 3px;
-  height: 18px;
+  height: 22px;
+  border: 1.5px solid var(--pencil);
+  border-radius: 11px;
+  background: var(--orange);
+  overflow: hidden;
 }
 
 .split-bars span {
   flex: 1;
-  border-radius: 4px;
-  background: var(--orange);
+}
+
+.split-bars span + span {
+  border-left: 1.5px solid var(--on-orange);
 }
 
 .confirm-actions {
@@ -1767,6 +1854,7 @@ body:has(.backdrop) .toasts:not(:has(.error)) {
   gap: 14px;
   padding: 14px 18px;
   border-radius: 14px;
+  border: 1.5px solid var(--line);
   background: var(--bg);
 }
 
@@ -1775,8 +1863,9 @@ body:has(.backdrop) .toasts:not(:has(.error)) {
 }
 
 .setup-status.ok {
+  border-color: #4a3fe0;
   background: #4a3fe0;
-  color: #f8f6f1;
+  color: #ffffff;
 }
 
 .setup-steps {
@@ -1808,7 +1897,7 @@ body:has(.backdrop) .toasts:not(:has(.error)) {
   border-radius: 10px;
   background: var(--orange);
   color: var(--on-orange);
-  font-weight: 850;
+  font-weight: 750;
 }
 
 .step-title {
@@ -1835,7 +1924,7 @@ body:has(.backdrop) .toasts:not(:has(.error)) {
 
 .setup-manual {
   padding-top: 16px;
-  border-top: 1px solid var(--line);
+  border-top: 2px dashed var(--line);
 }
 
 .setup-manual summary {
@@ -1875,7 +1964,7 @@ body:has(.backdrop) .toasts:not(:has(.error)) {
   padding: 10px 10px 10px 16px;
   border-radius: 12px;
   background: #4a3fe0;
-  color: #f8f6f1;
+  color: #ffffff;
 }
 
 .setup-hint > svg {
@@ -1883,8 +1972,9 @@ body:has(.backdrop) .toasts:not(:has(.error)) {
 }
 
 .setup-hint .btn.primary {
-  background: #f8f6f1;
-  color: #100d0b;
+  border-color: #ffffff;
+  background: #ffffff;
+  color: #15120f;
 }
 
 .setup-hint .btn.ghost:hover:not(:disabled) {
@@ -1892,7 +1982,7 @@ body:has(.backdrop) .toasts:not(:has(.error)) {
 }
 
 .setup-hint :focus-visible {
-  outline-color: #f8f6f1;
+  outline-color: #ffffff;
 }
 
 /* ---------- updates ---------- */
@@ -1903,12 +1993,14 @@ body:has(.backdrop) .toasts:not(:has(.error)) {
   gap: 10px;
   padding: 12px 14px;
   border-radius: 14px;
+  border: 1.5px solid var(--line);
   background: var(--bg);
 }
 
 .update-card.available {
+  border-color: #4a3fe0;
   background: #4a3fe0;
-  color: #f8f6f1;
+  color: #ffffff;
   cursor: pointer;
 }
 
@@ -1918,8 +2010,9 @@ body:has(.backdrop) .toasts:not(:has(.error)) {
 }
 
 .update-card.available .btn.primary {
-  background: #f8f6f1;
-  color: #100d0b;
+  border-color: #ffffff;
+  background: #ffffff;
+  color: #15120f;
 }
 
 .update-card.available .btn.ghost:hover:not(:disabled) {
@@ -2078,7 +2171,7 @@ body:has(.backdrop) .toasts:not(:has(.error)) {
     width: 188px;
   }
   .speed-value {
-    font-size: 36px;
+    font-size: 34px;
   }
   .row {
     grid-template-columns: minmax(0, 1fr) 76px 160px 92px;
@@ -2115,7 +2208,8 @@ body:has(.backdrop) .toasts:not(:has(.error)) {
   .backdrop,
   .modal,
   .toast,
-  .context-menu {
+  .context-menu,
+  .flow svg {
     animation: none;
   }
 }

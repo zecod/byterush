@@ -28,25 +28,45 @@ const views: { id: Filter; label: string }[] = [
 
 const categories: Category[] = ["video", "music", "documents", "compressed", "programs", "general"];
 
-const COLUMNS = 25;
-const ROWS = 8;
-const DOT = 7.2;
+const W = 190;
+const H = 46;
 
-/** Total throughput over the last minute, as columns of dots as high as the speed. */
+/** Total throughput over the last minute: a pencil line, drawn twice like a hand does, filled in below. */
 function Sparkline({ samples }: { samples: number[] }) {
   const max = Math.max(1, ...samples);
-  const step = samples.length / COLUMNS;
+  // the hand's wobble hangs on the place in the graph, so the line doesn't shiver as it moves on
+  const line = (seed: number, by: number) =>
+    samples.map((v, i) => `${i ? "L" : "M"}${((i / (samples.length - 1)) * W).toFixed(1)} ${(H - 1 - (v / max) * (H - 4) + Math.sin(i * seed) * by).toFixed(1)}`).join("");
   return (
-    <svg className="sparkline" viewBox={`0 0 ${COLUMNS * DOT} ${ROWS * DOT}`} aria-hidden>
-      {Array.from({ length: COLUMNS }, (_, i) => {
-        const v = Math.max(...samples.slice(Math.floor(i * step), Math.floor((i + 1) * step)));
-        // one dot stays when nothing moves, so the card shows a line and not a hole
-        const dots = Math.max(1, Math.round((v / max) * ROWS));
-        const x = (i + 0.5) * DOT;
-        const y = (ROWS - 0.5) * DOT;
-        return <line key={i} x1={x} x2={x} y1={y} y2={y - (dots - 1) * DOT - 0.01} strokeDasharray={`0 ${DOT}`} />;
-      })}
+    <svg className="sparkline" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden>
+      <path className="area" d={`${line(2.4, 0.5)}V${H}H0Z`} />
+      <path d={line(2.4, 0.5)} />
+      <path className="again" d={line(1.7, 1.1)} />
     </svg>
+  );
+}
+
+/** One lane's parts, again every 400 px: [top, length]. */
+const PARTS = [
+  [[20, 24], [150, 14], [290, 20]],
+  [[70, 16], [205, 28], [350, 14]],
+  [[5, 14], [110, 22], [250, 16]],
+  [[45, 26], [180, 14], [320, 24]],
+];
+
+/** The pipes from the menu to the speed. Parts run through them while something downloads. */
+function Flow({ running }: { running: boolean }) {
+  return (
+    <div className="flow" aria-hidden>
+      {running && (
+        <svg>
+          <pattern id="parts" width="124" height="400" patternUnits="userSpaceOnUse">
+            {PARTS.map((lane, i) => lane.map(([y, h]) => <rect key={`${i} ${y}`} x={10.5 + i * 30} y={y} width="13" height={h} rx="3" />))}
+          </pattern>
+          <path fill="url(#parts)" d="M0 0H124V4000H0Z" />
+        </svg>
+      )}
+    </div>
   );
 }
 
@@ -86,6 +106,7 @@ export function Sidebar({ downloads, filter, onFilter, speedHistory, speedLimitK
         <div className="nav-heading">Categories</div>
         {categories.map((c) => item(`cat:${c}`, categoryLabel[c]))}
       </nav>
+      <Flow running={running > 0} />
       <div className="speed-card">
         <div>
           {running === 0 ? "Nothing running" : `${running} download${running > 1 ? "s" : ""} running`}

@@ -38,12 +38,13 @@ async function render() {
   if (health?.ok && health.capture) {
     status.className = "status ok";
     $("status-text").textContent = `Connected, v${health.version}`;
+    document.body.classList.add("connected");
   } else if (health?.ok) {
     status.className = "status off";
     $("status-text").textContent = "Turned off in the app";
   } else {
     status.className = "status off";
-    $("status-text").textContent = `${APP_NAME} isn't running`;
+    $("status-text").textContent = "App isn't running";
   }
 
   const recent = await getRecent();

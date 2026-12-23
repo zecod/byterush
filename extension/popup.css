@@ -1,4 +1,5 @@
-/* The same look as the app: orange is downloading, indigo is done, red is only for errors. */
+/* The same look as the app: pencil on paper, chalk on ink in the dark. Orange is downloading, indigo is
+   done, red is only for errors. The drawings in art/ are made by branding/art. */
 @font-face {
   font-family: "Archivo";
   font-weight: 100 900;
@@ -7,28 +8,32 @@
 }
 
 :root {
-  --bg: #e5e3dc;
-  --panel: #f8f6f1;
-  --ink: #100d0b;
-  --mute: #57524a;
-  --line: #d8d4ca;
+  --bg: #fbfaf7;
+  --panel: #ffffff;
+  --ink: #15120f;
+  --mute: #5c564e;
+  --line: #d9d4c9;
   --off: #8c867b;
   --done: #4a3fe0;
   --err: #c4261d;
   --orange: #ff5314;
+  --pencil: #26221e;
+  --frame: url("art/frameInk.webp");
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #100d0b;
-    --panel: #1e1a17;
-    --ink: #f8f6f1;
-    --mute: #b5aea3;
-    --line: #352f2a;
+    --bg: #15120f;
+    --panel: #1b1714;
+    --ink: #f6f3ec;
+    --mute: #b9b3a8;
+    --line: #3a332d;
     --off: #6e665c;
     --done: #8b83ff;
     --err: #ff7a6e;
+    --pencil: #cfc8bb;
+    --frame: url("art/frameChalk.webp");
     color-scheme: dark;
   }
 }
@@ -38,9 +43,10 @@
 }
 
 body {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 19px;
   width: 360px;
   margin: 0;
   padding: 10px;
@@ -55,32 +61,99 @@ body {
   outline-offset: 2px;
 }
 
+.flow {
+  position: absolute;
+  top: 40px;
+  bottom: 90px;
+  left: 50%;
+  width: 124px;
+  margin-left: -62px;
+  overflow: hidden;
+}
+
+.flow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--pencil);
+  mask: url("art/pipesPopup.webp") center top / 124px 620px;
+}
+
+.flow svg {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: -400px;
+  width: 124px;
+  height: 1100px;
+  animation: flow 2.4s linear infinite;
+}
+
+.connected .flow svg {
+  display: block;
+}
+
+.flow rect {
+  fill: var(--orange);
+  stroke: var(--pencil);
+  stroke-width: 1.3;
+}
+
+@keyframes flow {
+  to {
+    transform: translateY(400px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow svg {
+    animation: none;
+  }
+}
+
+/* a sheet with a pencilled edge */
+header,
+section {
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  border-image: var(--frame) 40 / 20px / 1.5px round;
+  background: var(--panel);
+}
+
 header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 15px 16px;
-  border-radius: 14px;
-  background: var(--orange);
-  color: #100d0b;
+  padding: 11px 15px 11px 12px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 9px;
-  font-weight: 850;
-  font-stretch: 118%;
+  gap: 10px;
+  font-weight: 800;
+  font-stretch: 112%;
   font-size: 19px;
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
 
+.logo {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--orange);
+  color: #15120f;
+}
+
 .mark {
   display: block;
-  width: 24px;
-  height: 24px;
+  width: 23px;
+  height: 23px;
   fill: currentColor;
   stroke: currentColor;
   stroke-width: 1.6;
@@ -89,22 +162,20 @@ header {
 
 .status {
   font-size: 14px;
-  font-weight: 650;
-  text-align: right;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
-/* not connected: the one thing to notice, so it stands on a dark label */
+/* not connected: the one thing to notice, so it stands on a label */
 .status.off {
-  padding: 4px 10px;
-  border-radius: 8px;
-  background: #100d0b;
-  color: #f8f6f1;
+  padding: 5px 11px;
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--panel);
 }
 
 section {
   padding: 6px 16px;
-  border-radius: 14px;
-  background: var(--panel);
 }
 
 .row {
@@ -117,7 +188,7 @@ section {
 }
 
 .row + .row {
-  border-top: 1px solid var(--line);
+  border-top: 1.5px dashed var(--line);
 }
 
 .site-text {
@@ -127,7 +198,7 @@ section {
 .label {
   display: block;
   font-size: 16px;
-  font-weight: 750;
+  font-weight: 650;
   overflow-wrap: anywhere;
 }
 
@@ -178,7 +249,7 @@ section {
 h2 {
   margin: 8px 0 4px;
   font-size: 16px;
-  font-weight: 750;
+  font-weight: 650;
 }
 
 ul {
@@ -216,7 +287,7 @@ li {
 }
 
 .entry .name {
-  font-weight: 650;
+  font-weight: 600;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -233,11 +304,13 @@ li {
 }
 
 footer {
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   gap: 16px;
-  padding: 4px 6px 2px;
+  margin-top: -6px;
+  padding: 0 6px 2px;
   font-size: 14px;
   color: var(--mute);
 }

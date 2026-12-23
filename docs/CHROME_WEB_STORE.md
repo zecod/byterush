@@ -61,8 +61,8 @@ nothing sent anywhere. Source code: https://github.com/zecod/byterush
 **Store listing → Category**: Productivity → Tools. **Language**: English.
 
 **Store listing → Graphic assets**: `extension/icons/128.png` as the store icon; the
-screenshots (1280×800) and the small promo tile (440×280) made from the landing page, see
-below; no marquee tile.
+screenshots (1280×800), the small promo tile (440×280) and the marquee tile (1400×560), see
+below.
 
 **Store listing → Additional fields**: homepage `https://byterush.xyz/`,
 support `https://github.com/zecod/byterush/issues`.
@@ -100,9 +100,11 @@ server.
 
 ## The images
 
-The screenshots and the tile are the landing page's own markup rendered by headless Chrome at
-the store's sizes, so they match the site. The first screenshot is `docs/media/app-dark.webp`
-scaled to 1280×800. They are not kept in the repository; remake them when the look changes.
+Five screenshots (1280×800), the small promo tile (440×280) and the marquee tile (1400×560), as PNG
+without transparency. byterush-frontend makes them with `node art/store.mjs <folder>`: the
+website's pencil drawings around real pictures of the app and the popup. They are not kept in the
+repository; remake them when the look changes, after renewing `docs/media/` here and
+`public/screens/` there. Upload the screenshots in the order of their numbers.
 
 ## After the first upload
 

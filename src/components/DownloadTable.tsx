@@ -1,6 +1,6 @@
 import { memo, useMemo, useRef } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
-import { Alert02Icon, CloudDownloadIcon } from "@hugeicons/core-free-icons";
+import { Alert02Icon } from "@hugeicons/core-free-icons";
 import type { Download } from "../api";
 import { finishingLabel, formatBytes, formatDate, formatEta, formatPercent, formatSpeed, progress, sentence, shortcut, statusLabel } from "../api";
 import { FileTile, Icon } from "./icons";
@@ -106,9 +106,7 @@ export function DownloadTable({ downloads, selected, onAdd, loaded, ...handlers 
     if (!loaded) return <div className="table" />;
     return (
       <div className="empty">
-        <div className="empty-icon">
-          <Icon icon={CloudDownloadIcon} size={34} />
-        </div>
+        <div className="empty-art" aria-hidden />
         <h2>Nothing here yet</h2>
         <p>Add a link, or start a download in your browser.</p>
         <button className="btn primary" onClick={onAdd}>

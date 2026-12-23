@@ -24,17 +24,27 @@ shape on a 64-unit grid, so it works in a single colour. On the app icon it is i
 | downloading, the brand | `#FF5314` | `#FF5314` |
 | done | `#4A3FE0` | `#8B83FF` |
 | errors only | `#C4261D` | `#FF7A6E` |
-| ground | `#E5E3DC` | `#100D0B` |
-| panels | `#F8F6F1` | `#1E1A17` |
-| text | `#100D0B` | `#F8F6F1` |
-| quieter text | `#57524A` | `#B5AEA3` |
+| ground | `#FBFAF7` | `#15120F` |
+| cards | `#FFFFFF` | `#1B1714` |
+| text | `#15120F` | `#F6F3EC` |
+| quieter text | `#5C564E` | `#B9B3A8` |
+| pencil lines | `#26221E` | `#CFC8BB` |
 
-Text on orange is always ink (`#100D0B`), never white: white on this orange is too faint to read.
+Text on orange is always ink (`#15120F`), never white: white on this orange is too faint to read.
+
+## Drawing
+
+A pencil drawing on paper, chalk on ink in the dark: a server sends a file through four pipes side
+by side, orange parts run through them, and they arrive as one indigo file. Cards have a pencilled
+edge, and everything that fills up (progress, the parts of a file, a disk) is a pipe. The drawings
+are code: `art/scenes.ts`, written to `src/assets` and `extension/art` by
+`node branding/art/render.mjs`. `art/pencil.ts` is the same file as `lib/pencil.ts` in
+byterush-frontend, which draws the website.
 
 ## Type
 
-**Archivo** (SIL Open Font License), one variable file for everything. Headlines: weight 900, width
-112 %, letter spacing -0.035em. Wordmark: weight 850, width 118 %. Running text: 400 to 650 at
+**Archivo** (SIL Open Font License), one variable file for everything. Headlines: weight 700 to 750 at
+normal width, letter spacing -0.04em. Wordmark: weight 800, width 112 %. Running text: 400 to 650 at
 normal width. Numbers use the tabular figures, so they don't jump while they count.
 
 Labels are plain sentences ("Catch downloads", "No speed cap"), not all lower case.
