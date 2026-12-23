@@ -1493,6 +1493,11 @@ select option {
   max-width: min(560px, calc(100vw - 36px));
 }
 
+/* behind an open dialog, so "Done" never covers its buttons; an error stays in front of it */
+body:has(.backdrop) .toasts:not(:has(.error)) {
+  z-index: 10;
+}
+
 .toast {
   display: flex;
   align-items: center;

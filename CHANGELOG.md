@@ -28,6 +28,10 @@ entries for people who use Byterush, not for people who read the diff.
 - The extension setup guide opens the Chrome Web Store. Loading the extension from a folder is
   still there for browsers without access to the store.
 
+### Fixed
+
+- The message that a download is done no longer covers the buttons of an open dialog.
+
 ## [0.3.4] - 2026-11-13
 
 ### Changed
