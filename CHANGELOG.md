@@ -10,6 +10,20 @@ entries for people who use Byterush, not for people who read the diff.
 
 ## [Unreleased]
 
+### Added
+
+- A button in the top bar switches between the light and the dark theme.
+
+### Changed
+
+- Byterush has a new look: a new logo, a new typeface and new colours in the app, the browser
+  extension and on the website. Orange means downloading, indigo means done, red is only for
+  errors. Text and buttons are larger, and the labels are written in plain sentences.
+- The toolbar names its buttons: Add link, Pause, Resume, Delete. Each file shows its type
+  (ISO, MP4, PDF) as a tile, and the speed is large at the bottom left with its last minute.
+- The browser extension's popup says in words what happened to each recent download: sent to
+  Byterush, kept in the browser and why, or failed.
+
 ## [0.3.4] - 2026-11-13
 
 ### Changed

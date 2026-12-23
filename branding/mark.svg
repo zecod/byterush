@@ -1,5 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="8 6 48 52">
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
   <title>Byterush</title>
-  <g fill="currentColor"><rect x="18" y="21" width="6" height="13" rx="1"/><rect x="29" y="17" width="6" height="21" rx="1"/><rect x="40" y="13" width="6" height="21" rx="1"/><path d="M14 37h8l10 10 10-10h8L32 55z"/></g>
-  <rect x="29" y="9" width="6" height="6" rx="1" fill="var(--mark-accent, currentColor)"/>
+  <g fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M12 17H23.3V53.3L4 34H12Z"/>
+    <path d="M26.3 6H37.7V56.3L32 62L26.3 56.3Z"/>
+    <path d="M40.7 17H52V34H60L40.7 53.3Z"/>
+  </g>
 </svg>

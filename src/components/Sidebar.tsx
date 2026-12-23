@@ -20,33 +20,32 @@ export function matches(d: Download, f: Filter): boolean {
 }
 
 const views: { id: Filter; label: string }[] = [
-  { id: "all", label: "all" },
-  { id: "active", label: "active" },
-  { id: "unfinished", label: "unfinished" },
-  { id: "completed", label: "completed" },
+  { id: "all", label: "All" },
+  { id: "active", label: "Active" },
+  { id: "unfinished", label: "Unfinished" },
+  { id: "completed", label: "Completed" },
 ];
 
 const categories: Category[] = ["video", "music", "documents", "compressed", "programs", "general"];
 
-/** Total throughput over the last ~30 s. */
+const COLUMNS = 25;
+const ROWS = 8;
+const DOT = 7.2;
+
+/** Total throughput over the last minute, as columns of dots as high as the speed. */
 function Sparkline({ samples }: { samples: number[] }) {
-  const w = 180;
-  const h = 34;
-  const peak = Math.max(...samples);
-  const max = Math.max(1, peak);
-  const step = w / Math.max(1, samples.length - 1);
-  const points = samples.map((v, i) => `${(i * step).toFixed(1)},${(h - 2 - (v / max) * (h - 4)).toFixed(1)}`);
-  const line = points.join(" ");
+  const max = Math.max(1, ...samples);
+  const step = samples.length / COLUMNS;
   return (
-    <svg className="sparkline" viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" aria-hidden>
-      {peak <= 0 ? (
-        <line x1={0} x2={w} y1={h - 2} y2={h - 2} className="spark-idle" />
-      ) : (
-        <>
-          <polygon points={`0,${h} ${line} ${w},${h}`} className="spark-area" />
-          <polyline points={line} className="spark-line" />
-        </>
-      )}
+    <svg className="sparkline" viewBox={`0 0 ${COLUMNS * DOT} ${ROWS * DOT}`} aria-hidden>
+      {Array.from({ length: COLUMNS }, (_, i) => {
+        const v = Math.max(...samples.slice(Math.floor(i * step), Math.floor((i + 1) * step)));
+        // one dot stays when nothing moves, so the card shows a line and not a hole
+        const dots = Math.max(1, Math.round((v / max) * ROWS));
+        const x = (i + 0.5) * DOT;
+        const y = (ROWS - 0.5) * DOT;
+        return <line key={i} x1={x} x2={x} y1={y} y2={y - (dots - 1) * DOT - 0.01} strokeDasharray={`0 ${DOT}`} />;
+      })}
     </svg>
   );
 }
@@ -70,12 +69,12 @@ export function Sidebar({ downloads, filter, onFilter, speedHistory, speedLimitK
     counts.set(c, (counts.get(c) ?? 0) + 1);
   }
   const totalSpeed = speedHistory[speedHistory.length - 1] ?? 0;
+  const [amount, unit] = (formatSpeed(totalSpeed) || "0 KB/s").split(" ");
   const running = downloads.filter((d) => isActive(d.status)).length;
 
   const item = (id: Filter, label: string) => (
-    <button key={id} className={`nav-item ${filter === id ? "selected" : ""}`} onClick={() => onFilter(id)}>
-      <span className="nav-marker">{filter === id ? "[*]" : "[ ]"}</span>
-      <span className="nav-label">{label}</span>
+    <button key={id} className={`nav-item ${filter === id ? "selected" : ""}`} aria-pressed={filter === id} onClick={() => onFilter(id)}>
+      <span>{label}</span>
       <span className="nav-count">{counts.get(id) ?? 0}</span>
     </button>
   );
@@ -83,18 +82,20 @@ export function Sidebar({ downloads, filter, onFilter, speedHistory, speedLimitK
   return (
     <aside className="sidebar">
       <nav>
-        <div className="nav-heading">views</div>
         {views.map((v) => item(v.id, v.label))}
-        <div className="nav-heading">categories</div>
+        <div className="nav-heading">Categories</div>
         {categories.map((c) => item(`cat:${c}`, categoryLabel[c]))}
       </nav>
-      <div className="sidebar-footer">
-        <div className="fig-label">Fig 1. throughput</div>
-        <Sparkline samples={speedHistory} />
-        <div className="speed-value">{formatSpeed(totalSpeed) || "0 B/s"}</div>
-        <div className="speed-sub">
-          {running} running{speedLimitKbps > 0 && ` · cap ${speedLimitKbps} KB/s`}
+      <div className="speed-card">
+        <div>
+          {running === 0 ? "Nothing running" : `${running} download${running > 1 ? "s" : ""} running`}
+          {speedLimitKbps > 0 && `, cap ${speedLimitKbps} KB/s`}
         </div>
+        <div className="speed-value">
+          {amount}
+          <span>{unit}</span>
+        </div>
+        <Sparkline samples={speedHistory} />
       </div>
     </aside>
   );

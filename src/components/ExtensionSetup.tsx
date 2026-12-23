@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { ArrowUpRight01Icon, CheckmarkCircle02Icon, Copy01Icon, FolderOpenIcon, PuzzleIcon } from "@hugeicons/core-free-icons";
 import type { Browser, BridgeStatus, Settings } from "../api";
-import { api, formatDate, isMac, STORE_URL } from "../api";
+import { api, formatDate, isMac, sentence, STORE_URL } from "../api";
 import { Icon } from "./icons";
 import { Modal } from "./Modal";
 
@@ -36,7 +36,7 @@ function FolderSteps({ browsers, folder, onError }: { browsers: Browser[] | null
   return (
     <>
       <li>
-        <div className="step-title">open your browser's extensions page</div>
+        <div className="step-title">Open your browser's extensions page</div>
         {browsers === null ? null : browsers.length ? (
           <div className="setup-browsers">
             {browsers.map((b) => (
@@ -48,33 +48,33 @@ function FolderSteps({ browsers, folder, onError }: { browsers: Browser[] | null
           </div>
         ) : (
           <p className="hint">
-            no Chrome, Edge, Brave, Vivaldi, Opera or other Chromium browser found here: type <code>chrome://extensions</code> (or <code>edge://extensions</code>…) in
+            No Chrome, Edge, Brave, Vivaldi, Opera or other Chromium browser found here: type <code>chrome://extensions</code> (or <code>edge://extensions</code>…) in
             the address bar
           </p>
         )}
       </li>
       <li>
         <div className="step-title">
-          turn on <b>developer mode</b>
+          Turn on <b>Developer mode</b>
         </div>
-        <p className="hint">the switch at the top right of that page (in Edge: on the left)</p>
+        <p className="hint">The switch at the top right of that page (in Edge: on the left)</p>
       </li>
       <li>
         <div className="step-title">
-          click <b>load unpacked</b> and choose this folder
+          Click <b>Load unpacked</b> and choose this folder
         </div>
         <div className="setup-folder">
           <code className="selectable" title={folder ?? ""}>
-            {folder ?? "extension folder not found"}
+            {folder ?? "Extension folder not found"}
           </code>
-          <button className="btn" onClick={copy} disabled={!folder} title="copy the path">
-            <Icon icon={copied ? CheckmarkCircle02Icon : Copy01Icon} size={14} /> {copied ? "copied" : "copy"}
+          <button className="btn" onClick={copy} disabled={!folder} title="Copy the path">
+            <Icon icon={copied ? CheckmarkCircle02Icon : Copy01Icon} size={14} /> {copied ? "Copied" : "Copy"}
           </button>
-          <button className="btn" onClick={() => api.openExtensionFolder().catch(onError)} title="open the folder">
+          <button className="btn" onClick={() => api.openExtensionFolder().catch(onError)} title="Open the folder">
             <Icon icon={FolderOpenIcon} size={14} />
           </button>
         </div>
-        <p className="hint">paste the path into the folder dialog's address bar{isMac ? " (⌘⇧G opens it)" : ""}, or open the folder and pick it</p>
+        <p className="hint">Paste the path into the folder dialog's address bar{isMac ? " (⌘⇧G opens it)" : ""}, or open the folder and pick it</p>
       </li>
     </>
   );
@@ -112,24 +112,24 @@ export function ExtensionSetup({ settings, onClose }: { settings: Settings; onCl
   const folderSteps = <FolderSteps browsers={browsers} folder={folder} onError={fail} />;
 
   return (
-    <Modal title="browser extension" onClose={onClose} width={620}>
+    <Modal title="Browser extension" onClose={onClose} width={620}>
       <div className="setup">
         <div className={`setup-status ${connected ? "ok" : ""}`}>
           <Icon icon={connected ? CheckmarkCircle02Icon : PuzzleIcon} size={18} />
           <div>
             {connected ? (
               <>
-                <b>connected</b> · {browserName || "browser"}
-                {bridge?.extension_version ? ` · extension ${bridge.extension_version}` : ""} · checked in {ago(seenNow ?? 0)}
+                <b>Connected</b>, {browserName || "browser"}
+                {bridge?.extension_version ? `, extension ${bridge.extension_version}` : ""}, checked in {ago(seenNow ?? 0)}
               </>
             ) : seenEver ? (
               <>
-                <b>installed</b> · last checked in from {browserName || "a browser"} {ago(seenEver)}; it checks in again within 5 minutes
+                <b>Installed.</b> Last checked in from {browserName || "a browser"} {ago(seenEver)}. It checks in again within 5 minutes
                 of the browser running
               </>
             ) : (
               <>
-                <b>not set up yet</b> · follow the steps; this turns green as soon as the extension reaches byterush
+                <b>Not set up yet.</b> Follow the steps. This changes to “Connected” as soon as the extension reaches Byterush.
               </>
             )}
           </div>
@@ -138,47 +138,47 @@ export function ExtensionSetup({ settings, onClose }: { settings: Settings; onCl
         <ol className="setup-steps">
           {STORE_URL ? (
             <li>
-              <div className="step-title">add it from the Chrome Web Store</div>
+              <div className="step-title">Add it from the Chrome Web Store</div>
               <div className="setup-browsers">
                 <button className="btn primary" onClick={openStore}>
-                  open the Chrome Web Store{storeBrowser ? ` in ${storeBrowser.name}` : ""} <Icon icon={ArrowUpRight01Icon} size={13} />
+                  Open the Chrome Web Store{storeBrowser ? ` in ${storeBrowser.name}` : ""} <Icon icon={ArrowUpRight01Icon} size={13} />
                 </button>
               </div>
               <p className="hint">
-                Chrome, Brave and Vivaldi: click <b>add to Chrome</b>. Edge: first <b>allow extensions from other stores</b> in the bar at the top of
-                the store page, then <b>get</b>. Opera: needs its "Install Chrome extensions" add-on first.
+                Chrome, Brave and Vivaldi: click <b>Add to Chrome</b>. Edge: first <b>Allow extensions from other stores</b> in the bar at the top of
+                the store page, then <b>Get</b>. Opera: needs its "Install Chrome extensions" add-on first.
               </p>
             </li>
           ) : (
             folderSteps
           )}
           <li>
-            <div className="step-title">pin byterush to the toolbar</div>
+            <div className="step-title">Pin Byterush to the toolbar</div>
             <p className="hint">
-              the puzzle icon → the pin next to byterush. Its popup shows each hand-over, and why a download stayed in the browser. To
-              catch private windows too: <b>details → allow in incognito</b>.
+              The puzzle icon → the pin next to Byterush. Its popup shows each hand-over, and why a download stayed in the browser. To
+              catch private windows too: <b>Details → Allow in Incognito</b>.
             </p>
           </li>
           <li>
-            <div className="step-title">start any download in the browser</div>
+            <div className="step-title">Start any download in the browser</div>
             <p className="hint">
-              it lands here, with the browser's cookies, so sites that need a login still work.
-              {settings.ask_before_download ? " the new download window asks where to save it first." : ""}
+              It lands here, with the browser's cookies, so sites that need a login still work.
+              {settings.ask_before_download ? " The New download window asks where to save it first." : ""}
             </p>
           </li>
         </ol>
         {STORE_URL && (
           <details className="setup-manual">
-            <summary>no access to the store (a managed browser, or offline)? load it from a folder</summary>
+            <summary>No access to the store (a managed browser, or offline)? Load it from a folder</summary>
             <ol className="setup-steps">{folderSteps}</ol>
           </details>
         )}
-        {error && <p className="error-text">{error}</p>}
+        {error && <p className="error-text">{sentence(error)}</p>}
       </div>
       <div className="modal-actions">
         <div className="spacer" />
         <button className="btn primary" onClick={onClose}>
-          {connected ? "done" : "close"}
+          {connected ? "Done" : "Close"}
         </button>
       </div>
     </Modal>

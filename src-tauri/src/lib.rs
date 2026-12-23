@@ -249,8 +249,8 @@ fn build_ask_window(app: &AppHandle) -> tauri::Result<tauri::WebviewWindow> {
         .title("New download · Byterush")
         // its content's height (the font ships with the app, so it is the same everywhere). Not
         // "resizable(false)": on Linux that pins the window to a height GTK picks instead.
-        .inner_size(620.0, 400.0)
-        .min_inner_size(520.0, 360.0)
+        .inner_size(640.0, 460.0)
+        .min_inner_size(540.0, 440.0)
         .maximizable(false)
         .minimizable(false)
         .always_on_top(true)

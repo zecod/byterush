@@ -1,11 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges">
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
   <title>Byterush</title>
-  <rect width="16" height="16" rx="3.5" fill="#141111"/>
-  <g fill="#f1ecec">
-    <rect x="4" y="4" width="2" height="5"/>
-    <rect x="7" y="5" width="2" height="5"/>
-    <rect x="10" y="4" width="2" height="5"/>
-    <path d="M2 9h3l3 3 3-3h3l-6 6z" shape-rendering="geometricPrecision"/>
-  </g>
-  <rect x="7" y="2" width="2" height="2" fill="#f6fa89"/>
+  <rect width="16" height="16" rx="3.6" fill="#FF5314"/>
+  <path fill="#100D0B" d="M3 5H5V11.5L1.5 8H3ZM6 2H10V12.5L8 14.5L6 12.5ZM11 5H13V8H14.5L11 11.5Z"/>
 </svg>

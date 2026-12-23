@@ -228,7 +228,7 @@ async function capture(item) {
     health.at = 0;
     return keepInChrome(`${APP_NAME} did not answer`);
   }
-  if (!verdict.accepted) return keepInChrome(verdict.reason || "kept in the browser");
+  if (!verdict.accepted) return keepInChrome(verdict.reason || "the app declined it");
 
   // the app has the file: drop Chrome's copy before it is ever named or shown — or, where something
   // else already settled the name and Chrome finished meanwhile, delete its duplicate file

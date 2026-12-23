@@ -112,7 +112,7 @@ const KINDS: Record<string, [string, string]> = {
   deprecated: ["deprecation", "deprecations"],
 };
 
-/** "2 new · 3 fixes · 1 change", counted from the Keep a Changelog headings of the notes. */
+/** "2 new, 3 fixes, 1 change", counted from the Keep a Changelog headings of the notes. */
 export function summarize(releases: ReleaseNotes[]): string {
   const counts = new Map<string, number>();
   for (const r of releases) {
@@ -129,7 +129,7 @@ export function summarize(releases: ReleaseNotes[]): string {
       const n = counts.get(k)!;
       return `${n} ${KINDS[k][n === 1 ? 0 : 1]}`;
     })
-    .join(" · ");
+    .join(", ");
 }
 
 /** "5 Nov 2026" from the release's ISO date. */

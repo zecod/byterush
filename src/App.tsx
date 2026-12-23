@@ -5,11 +5,13 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Add01Icon,
+  Cancel01Icon,
   Copy01Icon,
   DashboardSpeed01Icon,
   Delete02Icon,
   FolderOpenIcon,
   Link01Icon,
+  Moon02Icon,
   LinkSquare02Icon,
   PauseCircleIcon,
   PauseIcon,
@@ -18,9 +20,10 @@ import {
   PuzzleIcon,
   Search01Icon,
   Settings02Icon,
+  Sun03Icon,
 } from "@hugeicons/core-free-icons";
 import type { Browser, Delta, Download, Settings } from "./api";
-import { api, isActive, isMac, isPending, isWorking, shortcut } from "./api";
+import { api, isActive, isMac, isPending, isWorking, sentence, shortcut } from "./api";
 import { AddDialog } from "./components/AddDialog";
 import { DetailsPanel } from "./components/DetailsPanel";
 import { DownloadTable } from "./components/DownloadTable";
@@ -136,10 +139,10 @@ export default function App() {
       toast(
         {
           kind: "success",
-          text: list.length === 1 ? `done · ${last.file_name}` : `${list.length} downloads finished`,
+          text: list.length === 1 ? `Done: ${last.file_name}` : `${list.length} downloads finished`,
           actions: [
-            ...(list.length === 1 ? [{ label: "open", run: () => api.open(last.id).catch(fail) }] : []),
-            { label: "folder", run: () => api.reveal(last.id).catch(fail) },
+            ...(list.length === 1 ? [{ label: "Open", run: () => api.open(last.id).catch(fail) }] : []),
+            { label: "Show in folder", run: () => api.reveal(last.id).catch(fail) },
           ],
         },
         8000,
@@ -162,7 +165,7 @@ export default function App() {
               {
                 kind: "error",
                 text: `${d.file_name}: ${d.error}`,
-                actions: d.resumable ? [{ label: "update link", run: () => setRefreshFor(d) }] : undefined,
+                actions: d.resumable ? [{ label: "Update link", run: () => setRefreshFor(d) }] : undefined,
               },
               10000,
             );
@@ -178,19 +181,19 @@ export default function App() {
     };
     const unDelta = listen<Delta>("downloads-delta", (e) => apply(e.payload));
     const unClipboard = listen<string>("clipboard-url", (e) =>
-      toast({ kind: "info", text: `copied · ${e.payload}`, actions: [{ label: "download", run: () => setAddUrl(e.payload) }] }, 9000),
+      toast({ kind: "info", text: `Copied: ${e.payload}`, actions: [{ label: "Download", run: () => setAddUrl(e.payload) }] }, 9000),
     );
     const unCaptured = listen<{ id: string; source: string; waiting: boolean }>("browser-captured", (e) => {
       // one waiting for an answer has its own "New download" window
       if (!e.payload.waiting) {
         const d = store.current.get(e.payload.id);
-        toast({ kind: "info", text: `from browser · ${d?.file_name ?? "new download"}` }, 4000);
+        toast({ kind: "info", text: `From the browser: ${d?.file_name ?? "new download"}` }, 4000);
       }
       focusDownload(e.payload.id);
     });
     // the extension asked, but the app couldn't take it (the server refused it, the link expired…)
     const unKept = listen<{ name: string; reason: string }>("browser-kept", (e) =>
-      toast({ kind: "info", text: `left to the browser · ${e.payload.name} · ${e.payload.reason}` }, 8000),
+      toast({ kind: "info", text: `Left to the browser: ${e.payload.name}, ${e.payload.reason}` }, 8000),
     );
     unDelta.then(() => api.sync()).catch(fail);
     api.getSettings().then(setSettings).catch(fail);
@@ -243,6 +246,14 @@ export default function App() {
     if (settings.theme === "system") root.removeAttribute("data-theme");
     else root.setAttribute("data-theme", settings.theme);
   }, [settings?.theme]);
+  const [systemDark, setSystemDark] = useState(() => matchMedia("(prefers-color-scheme: dark)").matches);
+  useEffect(() => {
+    const mq = matchMedia("(prefers-color-scheme: dark)");
+    const onChange = () => setSystemDark(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+  const dark = settings?.theme === "dark" || (settings?.theme !== "light" && systemDark);
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -304,6 +315,8 @@ export default function App() {
     }
   };
 
+  const flipTheme = () => settings && saveSettings({ ...settings, theme: dark ? "light" : "dark" });
+
   // keyboard shortcuts (ctrl on Windows/Linux, ⌘ on macOS)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -360,21 +373,26 @@ export default function App() {
       <header className={`topbar ${isMac ? "mac" : ""} ${fullscreen ? "fullscreen" : ""}`} data-tauri-drag-region>
         <div className="brand" data-tauri-drag-region>
           <Logo />
-          byterush
-          {version && <span className="brand-version">v{version}</span>}
+          <span className="wordmark" data-tauri-drag-region>
+            byterush
+          </span>
+          {version && <span className="brand-version">{version}</span>}
         </div>
         <div className="search">
-          <Icon icon={Search01Icon} size={15} />
-          <input ref={searchRef} value={query} onChange={(e) => setQuery(e.target.value)} placeholder="search downloads" />
+          <Icon icon={Search01Icon} size={18} />
+          <input ref={searchRef} value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search downloads" aria-label="Search downloads" />
           <kbd>{shortcut("f")}</kbd>
         </div>
         <div className="topbar-right">
           <UpdateChip updates={updates} onOpen={() => setShowWhatsNew(true)} />
-          <button className={`chip ${limiterOn ? "on" : ""}`} onClick={toggleLimiter} title={limiterOn ? "Speed cap on — click to remove" : "Turn on the speed cap"}>
-            <Icon icon={DashboardSpeed01Icon} size={14} /> {limiterOn ? `${settings?.speed_limit_kbps} KB/s` : "no cap"}
+          <button className={`chip ${limiterOn ? "on" : ""}`} onClick={toggleLimiter} title={limiterOn ? "Remove the speed cap" : "Turn on the speed cap"}>
+            <Icon icon={DashboardSpeed01Icon} size={17} /> {limiterOn ? `Capped at ${settings?.speed_limit_kbps} KB/s` : "No speed cap"}
+          </button>
+          <button className="icon-btn" onClick={flipTheme} title={dark ? "Use the light theme" : "Use the dark theme"}>
+            <Icon icon={dark ? Sun03Icon : Moon02Icon} size={19} />
           </button>
           <button className="icon-btn" onClick={() => setShowSettings(true)} title={`Settings (${shortcut(",")})`}>
-            <Icon icon={Settings02Icon} size={17} />
+            <Icon icon={Settings02Icon} size={19} />
           </button>
         </div>
       </header>
@@ -382,66 +400,70 @@ export default function App() {
       <div className="body">
         <Sidebar downloads={downloads} filter={filter} onFilter={setFilter} speedHistory={speedHistory} speedLimitKbps={settings?.speed_limit_kbps ?? 0} />
         <main className="main">
-          <div className="toolbar">
-            <button className="btn primary" onClick={() => setAddUrl("")} title={`Add a download (${shortcut("n")})`}>
-              <HugeiconsIcon icon={Add01Icon} size={15} strokeWidth={2} /> add url
-            </button>
-            <div className="tool-group">
-              <button className="icon-btn" disabled={!canResume} onClick={() => api.resume(ids)} title="Resume (space)">
-                <Icon icon={PlayIcon} />
+          <section className="list-panel" aria-label="Download list">
+            <div className="toolbar">
+              <button className="btn primary" onClick={() => setAddUrl("")} title={`Add a download (${shortcut("n")})`}>
+                <HugeiconsIcon icon={Add01Icon} size={17} strokeWidth={2.6} /> Add link
               </button>
-              <button className="icon-btn" disabled={!canPause} onClick={() => api.pause(ids)} title="Pause (space)">
-                <Icon icon={PauseIcon} />
+              {/* a selection can hold both paused and running downloads: then both buttons show */}
+              {canResume && (
+                <button className="btn" onClick={() => api.resume(ids)} title="Resume (space)">
+                  <Icon icon={PlayIcon} /> Resume
+                </button>
+              )}
+              {(canPause || !canResume) && (
+                <button className="btn" disabled={!canPause} onClick={() => api.pause(ids)} title="Pause (space)">
+                  <Icon icon={PauseIcon} /> Pause
+                </button>
+              )}
+              <button className="btn" disabled={!selected.size} onClick={() => setConfirmIds(ids)} title="Delete (del)">
+                <Icon icon={Delete02Icon} /> Delete
               </button>
-              <button className="icon-btn" disabled={!selected.size} onClick={() => setConfirmIds(ids)} title="Remove (del)">
-                <Icon icon={Delete02Icon} />
-              </button>
-            </div>
-            <div className="tool-group">
               <button className="icon-btn" disabled={!downloads.length} onClick={() => api.resume(allIds)} title="Resume all">
-                <Icon icon={PlayCircleIcon} />
+                <Icon icon={PlayCircleIcon} size={19} />
               </button>
               <button className="icon-btn" disabled={!downloads.length} onClick={() => api.pause(allIds)} title="Pause all">
-                <Icon icon={PauseCircleIcon} />
+                <Icon icon={PauseCircleIcon} size={19} />
               </button>
-            </div>
-            <div className="spacer" />
-            <div className="toolbar-stats">
-              {visible.length} items{activeCount > 0 && <> · <span className="accent-text">{activeCount} active</span></>}
-              {selected.size > 1 && ` · ${selected.size} selected`}
-            </div>
-          </div>
-
-          {suggestSetup && (
-            <div className="setup-hint">
-              <Icon icon={PuzzleIcon} size={16} />
-              <span>
-                <b>catch downloads from {browsers.length ? browserList(browsers) : "your browser"}</b> · add the byterush extension and
-                downloads you start there come here, with the browser's login
-              </span>
               <div className="spacer" />
-              <button className="btn primary" onClick={() => setShowSetup(true)}>
-                set up
-              </button>
-              <button className="btn ghost" onClick={() => settings && saveSettings({ ...settings, setup_hint_dismissed: true })} title="Don't suggest it again">
-                not now
-              </button>
+              <div className="toolbar-stats">
+                {visible.length} download{visible.length === 1 ? "" : "s"}
+                {activeCount > 0 && `, ${activeCount} active`}
+                {selected.size > 1 && `, ${selected.size} selected`}
+              </div>
             </div>
-          )}
 
-          <DownloadTable
-            downloads={visible}
-            loaded={loaded}
-            selected={selected}
-            onSelect={onSelect}
-            onActivate={activate}
-            onAdd={() => setAddUrl("")}
-            onContextMenu={(d, e) => {
-              e.preventDefault();
-              if (!selected.has(d.id)) setSelected(new Set([d.id]));
-              setMenu({ x: e.clientX, y: e.clientY, d });
-            }}
-          />
+            {suggestSetup && (
+              <div className="setup-hint">
+                <Icon icon={PuzzleIcon} size={20} />
+                <span>
+                  <b>Catch downloads from {browsers.length ? browserList(browsers) : "your browser"}.</b> Add the Byterush extension and
+                  downloads you start there come here, with the browser's login.
+                </span>
+                <div className="spacer" />
+                <button className="btn primary" onClick={() => setShowSetup(true)}>
+                  Set up
+                </button>
+                <button className="btn ghost" onClick={() => settings && saveSettings({ ...settings, setup_hint_dismissed: true })} title="Don't suggest it again">
+                  Not now
+                </button>
+              </div>
+            )}
+
+            <DownloadTable
+              downloads={visible}
+              loaded={loaded}
+              selected={selected}
+              onSelect={onSelect}
+              onActivate={activate}
+              onAdd={() => setAddUrl("")}
+              onContextMenu={(d, e) => {
+                e.preventDefault();
+                if (!selected.has(d.id)) setSelected(new Set([d.id]));
+                setMenu({ x: e.clientX, y: e.clientY, d });
+              }}
+            />
+          </section>
 
           {single && showDetails && (
             <ErrorBoundary area="details" key={single.id}>
@@ -450,7 +472,7 @@ export default function App() {
           )}
           {single && !showDetails && (
             <button className="details-toggle" onClick={() => setShowDetails(true)}>
-              show details
+              Show details
             </button>
           )}
         </main>
@@ -460,36 +482,36 @@ export default function App() {
         <div className="context-menu" style={{ left: Math.min(menu.x, window.innerWidth - 220), top: Math.min(menu.y, window.innerHeight - 220) }}>
           {menu.d.status === "completed" ? (
             <button onClick={() => api.open(menu.d.id).catch(fail)}>
-              <Icon icon={LinkSquare02Icon} size={15} /> open
+              <Icon icon={LinkSquare02Icon} size={17} /> Open
             </button>
           ) : isActive(menu.d.status) || isPending(menu.d.status) ? (
             <button onClick={() => api.pause(ids)}>
-              <Icon icon={PauseIcon} size={15} /> pause
+              <Icon icon={PauseIcon} size={17} /> Pause
             </button>
           ) : (
             <button onClick={() => api.resume(ids)}>
-              <Icon icon={PlayIcon} size={15} /> resume
+              <Icon icon={PlayIcon} size={17} /> Resume
             </button>
           )}
           <button onClick={() => api.reveal(menu.d.id).catch(fail)}>
-            <Icon icon={FolderOpenIcon} size={15} /> show in folder
+            <Icon icon={FolderOpenIcon} size={17} /> Show in folder
           </button>
           {menu.d.status !== "completed" && !isWorking(menu.d.status) && !isPending(menu.d.status) && (
             <button onClick={() => setRefreshFor(menu.d)}>
-              <Icon icon={Link01Icon} size={15} /> update link…
+              <Icon icon={Link01Icon} size={17} /> Update link
             </button>
           )}
           <button
             onClick={() => {
               navigator.clipboard.writeText(menu.d.url);
-              toast({ kind: "info", text: "link copied" }, 2000);
+              toast({ kind: "info", text: "Link copied" }, 2000);
             }}
           >
-            <Icon icon={Copy01Icon} size={15} /> copy link
+            <Icon icon={Copy01Icon} size={17} /> Copy link
           </button>
           <hr />
           <button className="danger" onClick={() => setConfirmIds(ids)}>
-            <Icon icon={Delete02Icon} size={15} /> remove…
+            <Icon icon={Delete02Icon} size={17} /> Delete
           </button>
         </div>
       )}
@@ -535,7 +557,7 @@ export default function App() {
         <RefreshDialog
           download={refreshFor}
           onClose={() => setRefreshFor(null)}
-          onDone={() => toast({ kind: "info", text: `link updated · ${refreshFor.file_name}` }, 3000)}
+          onDone={() => toast({ kind: "info", text: `Link updated: ${refreshFor.file_name}` }, 3000)}
         />
       )}
       {confirmIds && (
@@ -553,8 +575,8 @@ export default function App() {
       <div className="toasts">
         {toasts.map((t) => (
           <div key={t.id} className={`toast ${t.kind}`}>
-            <span className="toast-mark">{t.kind === "error" ? "[!]" : t.kind === "success" ? "[✓]" : "[*]"}</span>
-            <span className="toast-text">{t.text}</span>
+            <span className="toast-mark" />
+            <span className="toast-text">{sentence(t.text)}</span>
             {t.actions?.map((a) => (
               <button
                 key={a.label}
@@ -566,8 +588,8 @@ export default function App() {
                 {a.label}
               </button>
             ))}
-            <button className="toast-close" onClick={() => dismiss(t.id)}>
-              ×
+            <button className="toast-close" onClick={() => dismiss(t.id)} title="Dismiss">
+              <Icon icon={Cancel01Icon} size={15} />
             </button>
           </div>
         ))}

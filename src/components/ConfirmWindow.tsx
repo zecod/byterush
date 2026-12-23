@@ -4,9 +4,9 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 import { open } from "@tauri-apps/plugin-dialog";
 import { Alert02Icon, CheckmarkCircle02Icon, FolderOpenIcon, Loading03Icon } from "@hugeicons/core-free-icons";
 import type { DiskSpace, Download, Settings } from "../api";
-import { api, formatBytes } from "../api";
-import { CategoryBadge, Icon } from "./icons";
-import { Logo } from "./Logo";
+import { api, formatBytes, sentence } from "../api";
+import { FileTile, Icon } from "./icons";
+import { Mark } from "./Logo";
 
 const CONNECTION_CHOICES = [1, 2, 4, 6, 8, 12, 16, 24, 32];
 
@@ -183,119 +183,121 @@ export function ConfirmWindow() {
   return (
     <div className="confirm-window">
       <header className="confirm-head">
-        <Logo size={18} />
-        <span>new download</span>
+        <Mark size={22} />
+        <span>New download</span>
         <span className="confirm-from" title={download.url}>
           from {host(download.url)}
         </span>
       </header>
 
-      <section className="confirm-file">
-        <CategoryBadge category={download.category} />
-        <div className="confirm-file-text">
-          <input
-            className="name-input"
-            value={fileName}
-            onChange={(e) => setFileName(e.target.value)}
-            spellCheck={false}
-            aria-label="file name"
-            autoFocus
-          />
-          <div className="probe-meta">
-            <strong className="confirm-size">{size != null ? formatBytes(size) : "size unknown"}</strong>
-            <span className={resumable ? "ok" : "warn"}>
-              <Icon icon={resumable ? CheckmarkCircle02Icon : Alert02Icon} size={13} />
-              {resumable ? `resumable · up to ${connections} connections` : "no resume · 1 connection"}
-            </span>
-          </div>
-        </div>
-      </section>
-
-      <div className="field-row">
-        <label className="field grow">
-          <span>save to</span>
-          <div className="input-with-button">
-            <input value={dir} title={dir} readOnly onClick={browse} spellCheck={false} />
-            <button className="btn" onClick={browse} title="choose a folder">
-              <Icon icon={FolderOpenIcon} size={15} />
-            </button>
-          </div>
-        </label>
-        <label className="field">
-          <span>connections</span>
-          <select value={connections} onChange={(e) => setConnections(+e.target.value)} disabled={!resumable}>
-            {CONNECTION_CHOICES.map((n) => (
-              <option key={n} value={n}>
-                {n}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-
-      <div className={`disk ${tooBig ? "full" : ""}`}>
-        <div className="disk-bar" aria-hidden="true">
-          <span className="disk-used" style={{ width: `${used * 100}%` }} />
-          <span className="disk-file" style={{ width: `${share * 100}%` }} />
-        </div>
-        <div className="disk-text">
-          {space ? (
-            tooBig ? (
-              <span className="error-text">
-                <Icon icon={Alert02Icon} size={13} /> not enough room: {formatBytes(size)} needed, {formatBytes(space.free)} free
+      <div className="confirm-body">
+        <section className="confirm-file">
+          <FileTile name={fileName} category={download.category} />
+          <div className="confirm-file-text">
+            <input
+              className="name-input"
+              value={fileName}
+              onChange={(e) => setFileName(e.target.value)}
+              spellCheck={false}
+              aria-label="File name"
+              autoFocus
+            />
+            <div className="probe-meta">
+              <strong className="confirm-size">{size != null ? formatBytes(size) : "Size unknown"}</strong>
+              <span className={resumable ? "ok" : "warn"}>
+                <Icon icon={resumable ? CheckmarkCircle02Icon : Alert02Icon} size={13} />
+                {resumable ? `Can resume, up to ${connections} connections` : "Can't resume, 1 connection"}
               </span>
+            </div>
+          </div>
+        </section>
+
+        <div className="field-row">
+          <label className="field grow">
+            <span>Save to</span>
+            <div className="input-with-button">
+              <input value={dir} title={dir} readOnly onClick={browse} spellCheck={false} />
+              <button className="btn" onClick={browse} title="Choose a folder">
+                <Icon icon={FolderOpenIcon} size={15} />
+              </button>
+            </div>
+          </label>
+          <label className="field">
+            <span>Connections</span>
+            <select value={connections} onChange={(e) => setConnections(+e.target.value)} disabled={!resumable}>
+              {CONNECTION_CHOICES.map((n) => (
+                <option key={n} value={n}>
+                  {n}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        <div className={`disk ${tooBig ? "full" : ""}`}>
+          <div className="disk-bar" aria-hidden="true">
+            <span className="disk-used" style={{ width: `${used * 100}%` }} />
+            <span className="disk-file" style={{ width: `${share * 100}%` }} />
+          </div>
+          <div className="disk-text">
+            {space ? (
+              tooBig ? (
+                <span className="error-text">
+                  <Icon icon={Alert02Icon} size={13} /> Not enough room: {formatBytes(size)} needed, {formatBytes(space.free)} free
+                </span>
+              ) : (
+                <>
+                  <span>
+                    <i className="key-file" /> This file {size != null ? formatBytes(size) : "?"}
+                  </span>
+                  <span>
+                    {formatBytes(space.free)} free of {formatBytes(space.total)}
+                  </span>
+                </>
+              )
             ) : (
-              <>
-                <span>
-                  <i className="key-file" /> this file {size != null ? formatBytes(size) : "?"}
-                </span>
-                <span>
-                  {formatBytes(space.free)} free of {formatBytes(space.total)}
-                </span>
-              </>
-            )
-          ) : (
-            <span>free space unknown</span>
-          )}
+              <span>Free space unknown</span>
+            )}
+          </div>
         </div>
-      </div>
 
-      <div className="split-preview">
-        <div className="split-bars" aria-hidden="true">
-          {Array.from({ length: resumable ? connections : 1 }, (_, i) => (
-            <span key={i} />
-          ))}
+        <div className="split-preview">
+          <div className="split-bars" aria-hidden="true">
+            {Array.from({ length: resumable ? connections : 1 }, (_, i) => (
+              <span key={i} />
+            ))}
+          </div>
+          <span>
+            {resumable
+              ? `${connections} parts side by side. A connection that finishes early takes over half of the biggest part left.`
+              : "One part over one connection: this server can't send parts of the file."}
+          </span>
         </div>
-        <span>
-          {resumable
-            ? `${connections} ranges downloaded side by side, one per connection; a connection that finishes early takes over half of the biggest range left`
-            : "one range over one connection: this server can't send parts of the file"}
-        </span>
+
+        {error && (
+          <p className="error-text confirm-error">
+            <Icon icon={Alert02Icon} size={13} /> {sentence(error)}
+          </p>
+        )}
+
+        <footer className="confirm-actions">
+          <label className="check">
+            <input type="checkbox" checked={ask} onChange={(e) => setAsk(e.target.checked)} />
+            <span>Ask for every browser download</span>
+          </label>
+          <div className="spacer" />
+          <button className="btn ghost" onClick={cancel} disabled={busy}>
+            Cancel
+          </button>
+          <button className="btn" onClick={() => answer(false)} disabled={busy}>
+            Later
+          </button>
+          <button className="btn primary" onClick={() => answer(true)} disabled={busy}>
+            {busy ? <Icon icon={Loading03Icon} size={14} className="spin" /> : null}
+            Start download <kbd>↵</kbd>
+          </button>
+        </footer>
       </div>
-
-      {error && (
-        <p className="error-text confirm-error">
-          <Icon icon={Alert02Icon} size={13} /> {error}
-        </p>
-      )}
-
-      <footer className="confirm-actions">
-        <label className="check">
-          <input type="checkbox" checked={ask} onChange={(e) => setAsk(e.target.checked)} />
-          <span>ask for every browser download</span>
-        </label>
-        <div className="spacer" />
-        <button className="btn ghost" onClick={cancel} disabled={busy}>
-          cancel
-        </button>
-        <button className="btn" onClick={() => answer(false)} disabled={busy}>
-          later
-        </button>
-        <button className="btn primary" onClick={() => answer(true)} disabled={busy}>
-          {busy ? <Icon icon={Loading03Icon} size={14} className="spin" /> : null}
-          start download <kbd>↵</kbd>
-        </button>
-      </footer>
     </div>
   );
 }

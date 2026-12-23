@@ -2,8 +2,8 @@ import { memo, useMemo, useRef } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { Alert02Icon, CloudDownloadIcon } from "@hugeicons/core-free-icons";
 import type { Download } from "../api";
-import { finishingLabel, formatBytes, formatDate, formatEta, formatPercent, formatSpeed, progress, shortcut, statusLabel } from "../api";
-import { CategoryBadge, Icon } from "./icons";
+import { finishingLabel, formatBytes, formatDate, formatEta, formatPercent, formatSpeed, progress, sentence, shortcut, statusLabel } from "../api";
+import { FileTile, Icon } from "./icons";
 
 interface Props {
   downloads: Download[];
@@ -16,7 +16,7 @@ interface Props {
   onAdd: () => void;
 }
 
-const ROW_HEIGHT = 50;
+const ROW_HEIGHT = 58;
 
 function host(url: string) {
   try {
@@ -42,13 +42,13 @@ const Row = memo(function Row({ d, selected, ...handlers }: { d: Download; selec
   const p = progress(d);
   return (
     <div
-      className={`row ${selected ? "selected" : ""}`}
+      className={`row status-${d.status} ${selected ? "selected" : ""}`}
       onMouseDown={(e) => e.button === 0 && handlers.onSelect(d.id, e)}
       onDoubleClick={() => handlers.onActivate(d)}
       onContextMenu={(e) => handlers.onContextMenu(d, e)}
     >
       <div className="cell name-cell">
-        <CategoryBadge category={d.category} />
+        <FileTile name={d.file_name} category={d.category} />
         <div className="name-text">
           <div className="file-name" title={d.file_name}>
             {d.file_name}
@@ -56,7 +56,7 @@ const Row = memo(function Row({ d, selected, ...handlers }: { d: Download; selec
           <div className="file-sub">
             {d.status === "error" ? (
               <span className="error-text" title={d.error ?? ""}>
-                <Icon icon={Alert02Icon} size={12} /> {d.error}
+                <Icon icon={Alert02Icon} size={12} /> {sentence(d.error ?? "")}
               </span>
             ) : (
               host(d.url)
@@ -107,12 +107,12 @@ export function DownloadTable({ downloads, selected, onAdd, loaded, ...handlers 
     return (
       <div className="empty">
         <div className="empty-icon">
-          <Icon icon={CloudDownloadIcon} size={30} />
+          <Icon icon={CloudDownloadIcon} size={34} />
         </div>
-        <h2>nothing here yet</h2>
-        <p>Paste a link, or copy one anywhere — byterush offers to grab it.</p>
+        <h2>Nothing here yet</h2>
+        <p>Add a link, or start a download in your browser.</p>
         <button className="btn primary" onClick={onAdd}>
-          add a download <kbd>{shortcut("n")}</kbd>
+          Add a link <kbd>{shortcut("n")}</kbd>
         </button>
       </div>
     );
@@ -121,12 +121,12 @@ export function DownloadTable({ downloads, selected, onAdd, loaded, ...handlers 
   return (
     <div className="table">
       <div className="row head">
-        <div className="cell">name</div>
-        <div className="cell num">size</div>
-        <div className="cell">progress</div>
-        <div className="cell num">speed</div>
-        <div className="cell num">eta</div>
-        <div className="cell num">added</div>
+        <div className="cell">Name</div>
+        <div className="cell num">Size</div>
+        <div className="cell">Progress</div>
+        <div className="cell num">Speed</div>
+        <div className="cell num">Left</div>
+        <div className="cell num">Added</div>
       </div>
       <div className="table-scroll" ref={scrollRef}>
         <div style={{ height: virtualizer.getTotalSize(), position: "relative" }}>

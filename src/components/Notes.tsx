@@ -44,7 +44,7 @@ export function Notes({ markdown }: { markdown: string }) {
   }
   close();
 
-  if (!blocks.length) return <p className="muted">no notes for this release.</p>;
+  if (!blocks.length) return <p className="muted">No notes for this release.</p>;
   return (
     <div className="notes">
       {blocks.map((b, i) =>

@@ -1,51 +1,34 @@
+/* The same look as the app: orange is downloading, indigo is done, red is only for errors. */
 @font-face {
-  font-family: "Geist";
-  font-weight: 400;
-  src: url("fonts/geist-400.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Geist";
-  font-weight: 500;
-  src: url("fonts/geist-500.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Geist";
-  font-weight: 600;
-  src: url("fonts/geist-600.woff2") format("woff2");
+  font-family: "Archivo";
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  src: url("fonts/archivo.woff2") format("woff2");
 }
 
 :root {
-  --bg: hsl(0, 20%, 99%);
-  --bg-weak: hsl(0, 8%, 97%);
-  --bg-strong: hsl(0, 5%, 12%);
-  --interactive: hsl(62, 84%, 88%);
-  --interactive-weaker: hsl(64, 74%, 95%);
-  --text: hsl(0, 1%, 39%);
-  --text-weak: hsl(0, 1%, 60%);
-  --text-strong: hsl(0, 5%, 12%);
-  --text-inverted: hsl(0, 20%, 99%);
-  --border-weak: hsla(0, 100%, 3%, 0.12);
-  --ok: hsl(145, 45%, 34%);
-  --err: hsl(0, 62%, 48%);
-  --accent: hsl(0, 5%, 12%);
+  --bg: #e5e3dc;
+  --panel: #f8f6f1;
+  --ink: #100d0b;
+  --mute: #57524a;
+  --line: #d8d4ca;
+  --off: #8c867b;
+  --done: #4a3fe0;
+  --err: #c4261d;
+  --orange: #ff5314;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: hsl(0, 9%, 7%);
-    --bg-weak: hsl(0, 6%, 10%);
-    --bg-strong: hsl(0, 15%, 94%);
-    --interactive: hsl(62, 100%, 90%);
-    --interactive-weaker: hsl(60, 20%, 9%);
-    --text: hsl(0, 4%, 71%);
-    --text-weak: hsl(0, 2%, 49%);
-    --text-strong: hsl(0, 15%, 94%);
-    --text-inverted: hsl(0, 9%, 7%);
-    --border-weak: hsl(0, 4%, 17%);
-    --ok: hsl(145, 42%, 60%);
-    --err: hsl(0, 72%, 68%);
-    --accent: hsl(62, 92%, 76%);
+    --bg: #100d0b;
+    --panel: #1e1a17;
+    --ink: #f8f6f1;
+    --mute: #b5aea3;
+    --line: #352f2a;
+    --off: #6e665c;
+    --done: #8b83ff;
+    --err: #ff7a6e;
     color-scheme: dark;
   }
 }
@@ -55,113 +38,114 @@
 }
 
 body {
-  width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 360px;
   margin: 0;
+  padding: 10px;
   background: var(--bg);
-  color: var(--text);
-  font: 12.5px/1.45 "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  font: 15px/1.35 "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 3px solid var(--done);
+  outline-offset: 2px;
 }
 
 header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--border-weak);
+  gap: 12px;
+  padding: 15px 16px;
+  border-radius: 14px;
+  background: var(--orange);
+  color: #100d0b;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-weight: 600;
-  font-size: 14px;
-  color: var(--text-strong);
+  gap: 9px;
+  font-weight: 850;
+  font-stretch: 118%;
+  font-size: 19px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 .mark {
-  display: inline-grid;
-  place-items: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 3px;
-  font-size: 10px;
-  background: var(--bg-strong);
-  color: var(--text-inverted);
-}
-
-.brand img.logo {
-  width: 20px;
-  height: 20px;
-  border-radius: 4px;
+  display: block;
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
 }
 
 .status {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  color: var(--text-weak);
+  font-size: 14px;
+  font-weight: 650;
+  text-align: right;
 }
 
-.dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--text-weak);
-}
-
-.status.ok .dot {
-  background: var(--ok);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 20%, transparent);
-}
-
-.status.off .dot {
-  background: var(--err);
+/* not connected: the one thing to notice, so it stands on a dark label */
+.status.off {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #100d0b;
+  color: #f8f6f1;
 }
 
 section {
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--border-weak);
+  padding: 6px 16px;
+  border-radius: 14px;
+  background: var(--panel);
 }
 
 .row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 6px 0;
+  gap: 14px;
+  padding: 10px 0;
   cursor: pointer;
+}
+
+.row + .row {
+  border-top: 1px solid var(--line);
+}
+
+.site-text {
+  min-width: 0;
 }
 
 .label {
   display: block;
-  color: var(--text-strong);
-}
-
-.label b {
-  font-weight: 500;
-  background: var(--interactive-weaker);
-  padding: 0 4px;
-  border-radius: 2px;
+  font-size: 16px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
 }
 
 .hint {
   display: block;
-  font-size: 11px;
-  color: var(--text-weak);
+  font-size: 14px;
+  color: var(--mute);
 }
 
 .switch {
   appearance: none;
   flex: none;
-  width: 32px;
-  height: 18px;
-  border-radius: 9px;
-  background: var(--bg-weak);
-  border: 1px solid var(--border-weak);
   position: relative;
+  width: 52px;
+  height: 30px;
+  margin: 0;
+  border-radius: 9px;
+  background: var(--off);
   cursor: pointer;
   transition: background 0.15s;
 }
@@ -169,23 +153,21 @@ section {
 .switch::after {
   content: "";
   position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--text-weak);
-  transition: transform 0.15s, background 0.15s;
+  top: 4px;
+  left: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--panel);
+  transition: transform 0.15s;
 }
 
 .switch:checked {
-  background: var(--interactive);
-  border-color: var(--interactive);
+  background: var(--ink);
 }
 
 .switch:checked::after {
-  transform: translateX(14px);
-  background: hsl(0, 5%, 12%);
+  transform: translateX(22px);
 }
 
 .switch:disabled {
@@ -193,77 +175,76 @@ section {
   cursor: default;
 }
 
-.fig {
-  font-size: 11px;
-  color: var(--text-weak);
-  margin-bottom: 6px;
+h2 {
+  margin: 8px 0 4px;
+  font-size: 16px;
+  font-weight: 750;
 }
 
 ul {
   list-style: none;
-  margin: 0;
-  padding: 0;
-  max-height: 210px;
+  max-height: 212px;
+  margin: 0 -16px 0 0;
+  padding: 0 16px 0 0;
   overflow-y: auto;
 }
 
 li {
   display: grid;
-  grid-template-columns: 60px 1fr;
-  gap: 8px;
-  padding: 5px 0;
-  border-top: 1px solid var(--border-weak);
+  grid-template-columns: 12px minmax(0, 1fr);
+  gap: 12px;
+  padding: 7px 0;
 }
 
-li:first-child {
-  border-top: 0;
-}
-
+/* filled: the app has it. Outline: the browser kept it. */
 .tag {
-  font-size: 11px;
-  color: var(--text-weak);
+  width: 12px;
+  height: 12px;
+  margin-top: 4px;
+  border: 2px solid var(--mute);
+  border-radius: 4px;
 }
 
 .tag.taken {
-  color: var(--ok);
+  border-color: var(--done);
+  background: var(--done);
 }
 
 .tag.failed {
-  color: var(--err);
-}
-
-.entry {
-  min-width: 0;
+  border-color: var(--err);
+  background: var(--err);
 }
 
 .entry .name {
-  color: var(--text-strong);
+  font-weight: 650;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.entry .why {
-  font-size: 11px;
-  color: var(--text-weak);
+.entry .why,
+.empty {
+  font-size: 14px;
+  color: var(--mute);
 }
 
 .empty {
-  color: var(--text-weak);
-  font-size: 11px;
-  padding: 4px 0;
+  padding: 2px 0 8px;
 }
 
 footer {
   display: flex;
   justify-content: space-between;
-  gap: 10px;
-  padding: 8px 14px 10px;
-  font-size: 11px;
-  color: var(--text-weak);
+  align-items: flex-end;
+  gap: 16px;
+  padding: 4px 6px 2px;
+  font-size: 14px;
+  color: var(--mute);
 }
 
 footer a {
-  color: var(--text-strong);
+  color: var(--ink);
+  font-weight: 650;
+  text-underline-offset: 3px;
   white-space: nowrap;
 }
