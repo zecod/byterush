@@ -28,10 +28,10 @@
 
 <p align="center">
   <a href="https://byterush.xyz/#demo">
-    <img src="docs/media/demo.gif" width="860" alt="Two real screen recordings side by side, timed from the click: the same 961 MB file from archive.org in Chrome alone, and in Chrome with Byterush after its New download window. Byterush is done after 17.2 seconds; Chrome alone takes 13 minutes 2 seconds.">
+    <img src="docs/media/film.gif" width="860" alt="Real screen recordings: a click on a download in Chrome opens Byterush's New download window, 16 parts of the file fill side by side, then the same 917 MB file from archive.org runs in Chrome alone and in Chrome with Byterush, timed from the click. Byterush is done after 14.8 seconds, Chrome alone after 7 minutes 42.6 seconds: 31 times faster.">
   </a>
   <br>
-  <sub>▶ <a href="https://byterush.xyz/#demo">Watch the demo</a>: the click, the New download window, then Chrome alone against Chrome with Byterush · also on 10.7 GB: <a href="#10-gb-screen-recorded">10.4× faster</a></sub>
+  <sub>▶ <a href="https://byterush.xyz/#demo">Watch the film</a> (46 s) · real screen recordings of 23 Dec 2026, one run each; Chrome's side is sped up once Byterush is done, as labelled</sub>
 </p>
 
 ## Why Byterush
@@ -75,13 +75,7 @@ Many small files are fast too: 500 files of 48 KB finish in **0.36 s** with thre
 
 Hetzner's 10.7 GB test file, clicked in Chrome twice, one take right after the other: once on its own, once with the extension handing it to the Byterush app (16 connections). From Helsinki, one connection managed about 19 MB/s; Byterush finished in **55.1 s** against Chrome's **9 min 34 s**. From Falkenstein, closer, Chrome took 5 min 37 s and Byterush 50.1 s. Byterush was writing as fast as the VM's disk allowed both times.
 
-<p align="center">
-  <a href="https://byterush.xyz/#demo">
-    <img src="docs/media/demo-10gb-helsinki.gif" width="860" alt="Two real screen recordings side by side: the same 10.7 GB file from Hetzner Helsinki in Chrome alone and in Chrome with Byterush. Byterush's window shows 16 ranges filling at about 210 MB/s and is done after 55 seconds; Chrome's side then fast-forwards until it is done after 9 minutes 34 seconds.">
-  </a>
-  <br>
-  <sub>▶ Both 10 GB races in full, with the click and the New download window, on the <a href="https://byterush.xyz/#demo">website</a></sub>
-</p>
+▶ Both races in full, with the click and the New download window, are on the [website](https://byterush.xyz/#race) under *Watch the recordings*. They show the app before its new look.
 
 ## Features
 
@@ -139,6 +133,22 @@ Every release lists SHA-256 checksums in `SHA256SUMS.txt`. Until code signing is
 ## Browser extension
 
 The extension in [`extension/`](extension) hands browser downloads to the app.
+
+<table>
+<tr>
+<td align="center" valign="top" width="64%">
+  <img src="docs/media/new-download.webp" width="540" alt="Byterush's New download window for a 917 MB video from archive.org: name, folder, 16 connections, the free room on the drive, and the buttons Cancel, Later and Start download">
+  <br><sub>A click in the browser opens the <b>New download</b> window</sub>
+</td>
+<td align="center" valign="top">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/extension-dark.webp">
+    <img src="docs/media/extension-light.webp" width="262" alt="The extension's popup: connected to Byterush, a switch per site, and the recent downloads with where each one went">
+  </picture>
+  <br><sub>The extension says where each download went</sub>
+</td>
+</tr>
+</table>
 
 1. Install and start Byterush.
 2. Add the extension from the **[Chrome Web Store](https://chromewebstore.google.com/detail/STORE_ID_TODO)**. Chrome, Brave and Vivaldi install it directly; Edge first asks to *allow extensions from other stores*; Opera needs its *Install Chrome extensions* add-on.
@@ -231,7 +241,7 @@ npm run tauri build               # installers in src-tauri/target/release/bundl
 
 - `scripts/bench.sh <url> [runs]`: one connection against Byterush with 8, 16 and 32 connections.
 - `CHROME=/path/to/chromium node scripts/extension-e2e.mjs`: the extension in a real Chromium against the real bridge and engine.
-- The demo videos and this README's GIFs are rendered in [zecod/byterush-frontend](https://github.com/zecod/byterush-frontend) (`video/`).
+- The film and this README's GIF are rendered in [zecod/byterush-frontend](https://github.com/zecod/byterush-frontend) (`film/`).
 
 Releases are built by GitHub Actions for every platform when a `v*` tag is pushed: see [`docs/RELEASING.md`](docs/RELEASING.md).
 
@@ -241,4 +251,4 @@ Bug reports, ideas and pull requests are welcome: start with [`CONTRIBUTING.md`]
 
 ## License
 
-[MIT](LICENSE) © zecod and the Byterush contributors. Interface font: Archivo (SIL Open Font License). Icons: [Hugeicons](https://hugeicons.com) free set. The demo videos are made with [Remotion](https://www.remotion.dev), which has its own license for companies.
+[MIT](LICENSE) © zecod and the Byterush contributors. Interface font: Archivo (SIL Open Font License). Icons: [Hugeicons](https://hugeicons.com) free set. The film is made with [HyperFrames](https://github.com/heygen-com/hyperframes).
