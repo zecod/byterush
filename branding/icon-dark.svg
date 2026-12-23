@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 64 64">
+  <title>Byterush</title>
+  <rect width="64" height="64" rx="15.1" fill="#100D0B"/>
+  <g transform="translate(32 31.4) scale(.74) translate(-32 -34)" fill="#F8F6F1" stroke="#F8F6F1" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M12 17H23.3V53.3L4 34H12Z"/>
+    <path d="M26.3 6H37.7V56.3L32 62L26.3 56.3Z"/>
+    <path d="M40.7 17H52V34H60L40.7 53.3Z"/>
+  </g>
+</svg>

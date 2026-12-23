@@ -12,8 +12,8 @@
 
 <p align="center">
   <a href="https://github.com/zecod/byterush/actions/workflows/ci.yml"><img src="https://github.com/zecod/byterush/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/zecod/byterush/releases/latest"><img src="https://img.shields.io/github/v/release/zecod/byterush?label=release&color=7d8710" alt="Latest release"></a>
-  <img src="https://img.shields.io/badge/platforms-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-3d7cc9" alt="Windows, macOS, Linux">
+  <a href="https://github.com/zecod/byterush/releases/latest"><img src="https://img.shields.io/github/v/release/zecod/byterush?label=release&color=d93f06" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/platforms-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-4a3fe0" alt="Windows, macOS, Linux">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-59636e" alt="MIT license"></a>
 </p>
 
@@ -28,10 +28,10 @@
 
 <p align="center">
   <a href="https://byterush.xyz/#demo">
-    <img src="docs/media/demo.gif" width="860" alt="Two real screen recordings side by side, timed from the click: the same 961 MB file from archive.org in Chrome alone, and in Chrome with Byterush after its New download window. Byterush is done after 17.2 seconds; Chrome alone takes 13 minutes 2 seconds.">
+    <img src="docs/media/film.gif" width="860" alt="Real screen recordings: a click on a download in Chrome opens Byterush's New download window, 16 parts of the file fill side by side, then the same 917 MB file from archive.org runs in Chrome alone and in Chrome with Byterush, timed from the click. Byterush is done after 14.8 seconds, Chrome alone after 7 minutes 42.6 seconds: 31 times faster.">
   </a>
   <br>
-  <sub>▶ <a href="https://byterush.xyz/#demo">Watch the demo</a>: the click, the New download window, then Chrome alone against Chrome with Byterush · also on 10.7 GB: <a href="#10-gb-screen-recorded">10.4× faster</a></sub>
+  <sub>▶ <a href="https://byterush.xyz/#demo">Watch the film</a> (46 s) · real screen recordings of 23 Dec 2026, one run each; Chrome's side is sped up once Byterush is done, as labelled</sub>
 </p>
 
 ## Why Byterush
@@ -42,7 +42,7 @@ A browser downloads a file over **one** connection. Many servers, mirrors and CD
 - **Nothing is lost.** Progress is synced to disk every few seconds; after a crash, a power cut or a reboot, downloads continue from where they were. An expired link? Start the download again in the browser and the same download carries on.
 - **Your browser's downloads, caught.** The Chrome / Edge extension hands every download over with the browser's cookies, so sites that need a login or a bot check still work. A **New download** window pops up over the browser, like IDM's: name, size, folder, the room left on that drive, then start, later or cancel. If Byterush can't get the very same file, the browser simply keeps it.
 - **Free and private.** MIT licensed, no account, no telemetry. The browser bridge only listens on `127.0.0.1`. The only request to a server of ours is the update check, which sends the version and the kind of system and install (and can be turned off).
-- **One-click updates.** A new version shows in the top bar and the settings, with what changed since yours; "update" downloads it, checks its signature, installs it and restarts.
+- **One-click updates.** A new version shows in the top bar and the settings, with what changed since yours; **Update** downloads it, checks its signature, installs it and restarts.
 
 ## Benchmarks
 
@@ -75,13 +75,7 @@ Many small files are fast too: 500 files of 48 KB finish in **0.36 s** with thre
 
 Hetzner's 10.7 GB test file, clicked in Chrome twice, one take right after the other: once on its own, once with the extension handing it to the Byterush app (16 connections). From Helsinki, one connection managed about 19 MB/s; Byterush finished in **55.1 s** against Chrome's **9 min 34 s**. From Falkenstein, closer, Chrome took 5 min 37 s and Byterush 50.1 s. Byterush was writing as fast as the VM's disk allowed both times.
 
-<p align="center">
-  <a href="https://byterush.xyz/#demo">
-    <img src="docs/media/demo-10gb-helsinki.gif" width="860" alt="Two real screen recordings side by side: the same 10.7 GB file from Hetzner Helsinki in Chrome alone and in Chrome with Byterush. Byterush's window shows 16 ranges filling at about 210 MB/s and is done after 55 seconds; Chrome's side then fast-forwards until it is done after 9 minutes 34 seconds.">
-  </a>
-  <br>
-  <sub>▶ Both 10 GB races in full, with the click and the New download window, on the <a href="https://byterush.xyz/#demo">website</a></sub>
-</p>
+▶ Both races in full, with the click and the New download window, are on the [website](https://byterush.xyz/#race) under *Watch the recordings*. They show the app before its new look.
 
 ## Features
 
@@ -119,7 +113,7 @@ Hetzner's 10.7 GB test file, clicked in Chrome twice, one take right after the o
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/media/app-dark.webp">
-  <img src="docs/media/app-light.webp" width="860" alt="The Byterush window: the download list, a 1 GB file downloading at 105 MB/s over 16 connections, and its split into 16 ranges">
+  <img src="docs/media/app-light.webp" width="860" alt="The Byterush window: the download list, a 1 GB file downloading at 105 MB/s over 16 connections, and its 16 parts">
 </picture>
 
 ## Download
@@ -140,19 +134,35 @@ Every release lists SHA-256 checksums in `SHA256SUMS.txt`. Until code signing is
 
 The extension in [`extension/`](extension) hands browser downloads to the app.
 
+<table>
+<tr>
+<td align="center" valign="top" width="64%">
+  <img src="docs/media/new-download.webp" width="540" alt="Byterush's New download window for a 917 MB video from archive.org: name, folder, 16 connections, the free room on the drive, and the buttons Cancel, Later and Start download">
+  <br><sub>A click in the browser opens the <b>New download</b> window</sub>
+</td>
+<td align="center" valign="top">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/extension-dark.webp">
+    <img src="docs/media/extension-light.webp" width="262" alt="The extension's popup: connected to Byterush, a switch per site, and the recent downloads with where each one went">
+  </picture>
+  <br><sub>The extension says where each download went</sub>
+</td>
+</tr>
+</table>
+
 1. Install and start Byterush.
-2. Add the extension from the **[Chrome Web Store](https://chromewebstore.google.com/detail/STORE_ID_TODO)**. Chrome, Brave and Vivaldi install it directly; Edge first asks to *allow extensions from other stores*; Opera needs its *Install Chrome extensions* add-on.
+2. Add the extension from the **[Chrome Web Store](https://chromewebstore.google.com/detail/hbchgmilklokpodkcjofbljjoalifpkc)**. Chrome, Brave and Vivaldi install it directly; Edge first asks to *allow extensions from other stores*; Opera needs its *Install Chrome extensions* add-on.
 3. Pin it, and to catch private windows too: **Details → Allow in Incognito**.
 
-In Byterush, **Settings → 03 · browser → set up the extension…** has the same steps with a button to the store, and turns green once the extension checks in; until then, the main window suggests it. The [setup page](https://byterush.xyz/setup) checks live that the extension is loaded and reaches the app, and lists why a download can stay in the browser.
+In Byterush, **Settings → Browser → Set up the extension** has the same steps with a button to the store, and says “Connected” once the extension checks in; until then, the main window suggests it. The [setup page](https://byterush.xyz/setup) checks live that the extension is loaded and reaches the app, and lists why a download can stay in the browser.
 
 Without the store (a managed browser, or offline), the same extension loads from a folder: it ships inside the app (the setup guide shows the folder with a copy button and opens the extensions page of each Chromium browser it finds) and as `byterush-extension-<version>.zip` on every release. Turn on **Developer mode** on the browser's extensions page, click **Load unpacked** and pick the folder. Publishing a new version to the store is described in [docs/CHROME_WEB_STORE.md](docs/CHROME_WEB_STORE.md).
 
 How it decides: while Chrome is choosing the file name, the extension sends the download to the app together with the exact request headers Chrome used. The app opens its first connection and compares the answer with what the browser was getting (a web page instead of the file means a login or bot check; a different size means a different file). Only when it's the same file is Chrome's copy cancelled; otherwise Chrome carries on as if nothing happened. If you start a download again whose link had expired, the paused download in Byterush continues from the new link instead of starting over.
 
-Then the **New download** window opens on top of the browser: the file's name and size, the folder it will be saved in (change it with the folder button), how much room is left on that drive, and the number of connections. **Start download** (or Enter) goes, **later** keeps it paused in the list, **cancel** drops it. Until you answer, the download waits with its first connection open, so a link that works only once still works; closing the window keeps the download for later. To start browser downloads without asking, untick *ask for every browser download* in the window or in **Settings → 03 · browser**.
+Then the **New download** window opens on top of the browser: the file's name and size, the folder it will be saved in (change it with the folder button), how much room is left on that drive, and the number of connections. **Start download** (or Enter) goes, **Later** keeps it paused in the list, **Cancel** drops it. Until you answer, the download waits with its first connection open, so a link that works only once still works; closing the window keeps the download for later. To start browser downloads without asking, untick *Ask for every browser download* in the window or in **Settings → Browser**.
 
-**Leave small files to the browser** (off by default): in **Settings → 03 · browser**, *leave downloads smaller than 1 GB to the browser* (any size, in MB or GB) keeps quick downloads in the browser and hands over only the big ones. The extension skips files whose size it already knows; the app checks the others on its first response. Links picked with right-click → *Download with Byterush* are always taken.
+**Leave small files to the browser** (off by default): in **Settings → Browser**, *Leave downloads smaller than 1 GB to the browser* (any size, in MB or GB) keeps quick downloads in the browser and hands over only the big ones. The extension skips files whose size it already knows; the app checks the others on its first response. Links picked with right-click → *Download with Byterush* are always taken.
 
 When a download stays in the browser, you are told why: the extension's popup lists the last hand-overs with the reason, and the app shows a notice when it tried and couldn't (the server refused, a different file came back). A busy server (429, 502, 503, 504, or a dropped first connection) is asked again twice, after what it asks for in `Retry-After` up to three seconds, before the browser keeps the download.
 
@@ -231,7 +241,7 @@ npm run tauri build               # installers in src-tauri/target/release/bundl
 
 - `scripts/bench.sh <url> [runs]`: one connection against Byterush with 8, 16 and 32 connections.
 - `CHROME=/path/to/chromium node scripts/extension-e2e.mjs`: the extension in a real Chromium against the real bridge and engine.
-- The demo videos and this README's GIFs are rendered in [zecod/byterush-frontend](https://github.com/zecod/byterush-frontend) (`video/`).
+- The film and this README's GIF are rendered in [zecod/byterush-frontend](https://github.com/zecod/byterush-frontend) (`film/`).
 
 Releases are built by GitHub Actions for every platform when a `v*` tag is pushed: see [`docs/RELEASING.md`](docs/RELEASING.md).
 
@@ -241,4 +251,4 @@ Bug reports, ideas and pull requests are welcome: start with [`CONTRIBUTING.md`]
 
 ## License
 
-[MIT](LICENSE) © zecod and the Byterush contributors. Interface font: Geist (SIL Open Font License). Icons: [Hugeicons](https://hugeicons.com) free set. The demo videos are made with [Remotion](https://www.remotion.dev), which has its own license for companies.
+[MIT](LICENSE) © zecod and the Byterush contributors. Interface font: Archivo (SIL Open Font License). Icons: [Hugeicons](https://hugeicons.com) free set. The film is made with [HyperFrames](https://github.com/heygen-com/hyperframes).

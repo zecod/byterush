@@ -29,7 +29,7 @@ export function Modal({ title, onClose, width = 480, children }: Props) {
         <header className="modal-head">
           <h2>{title}</h2>
           <button className="icon-btn" onClick={onClose} title="Close">
-            <Icon icon={Cancel01Icon} size={15} />
+            <Icon icon={Cancel01Icon} size={17} />
           </button>
         </header>
         <div className="modal-body">{children}</div>
@@ -47,10 +47,7 @@ interface ConfirmProps {
 
 export function ConfirmDelete({ count, onConfirm, onClose }: ConfirmProps) {
   return (
-    <Modal title="remove downloads" onClose={onClose} width={420}>
-      <p>
-        Remove {count === 1 ? "this download" : `${count} downloads`} from the list?
-      </p>
+    <Modal title={count === 1 ? "Remove this download?" : `Remove ${count} downloads?`} onClose={onClose} width={420}>
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -60,16 +57,16 @@ export function ConfirmDelete({ count, onConfirm, onClose }: ConfirmProps) {
       >
         <label className="check">
           <input type="checkbox" name="files" />
-          <span>also delete the finished files from disk</span>
+          <span>Also delete the finished files from disk</span>
         </label>
-        <p className="hint">the partial data of unfinished downloads is always deleted.</p>
+        <p className="hint">The partial data of unfinished downloads is always deleted.</p>
         <div className="modal-actions">
           <div className="spacer" />
           <button type="button" className="btn ghost" onClick={onClose}>
-            cancel
+            Cancel
           </button>
           <button type="submit" className="btn danger" autoFocus>
-            remove
+            Remove
           </button>
         </div>
       </form>

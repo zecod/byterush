@@ -170,7 +170,7 @@ workflow switches it on.
 
 ## How installed apps find an update
 
-A few seconds after it starts, and every six hours (unless turned off under settings → behaviour),
+A few seconds after it starts, and every six hours (unless turned off under Settings → Behaviour),
 the app asks
 `https://byterush.xyz/api/update/{target}/{arch}/{bundle_type}/{current_version}`, an endpoint of
 [zecod/byterush-frontend](https://github.com/zecod/byterush-frontend) (`lib/updates.server.ts`). It

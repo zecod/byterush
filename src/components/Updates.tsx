@@ -1,5 +1,5 @@
 import { Alert02Icon, ArrowUp02Icon, CheckmarkCircle02Icon, Refresh01Icon, SparklesIcon } from "@hugeicons/core-free-icons";
-import { formatBytes, formatDate, formatPercent } from "../api";
+import { formatBytes, formatDate, formatPercent, sentence } from "../api";
 import type { UpdateInfo, Updates, UpdateState } from "../updates";
 import { releaseDate, summarize } from "../updates";
 import { Icon } from "./icons";
@@ -19,14 +19,14 @@ function Bar({ state }: { state: UpdateState }) {
   );
 }
 
-/** "downloading 12.4 MB of 40 MB · 31%" */
+/** "Downloading 12.4 MB of 40 MB, 31%" */
 function progressText(state: UpdateState): string {
-  if (state.phase === "installing") return "installing · byterush restarts by itself";
+  if (state.phase === "installing") return "Installing. Byterush restarts by itself.";
   if (state.phase !== "downloading") return "";
   const pct = percent(state);
   return state.total
-    ? `downloading ${formatBytes(state.downloaded)} of ${formatBytes(state.total)} · ${formatPercent(pct ?? 0)}`
-    : `downloading ${formatBytes(state.downloaded)}`;
+    ? `Downloading ${formatBytes(state.downloaded)} of ${formatBytes(state.total)}, ${formatPercent(pct ?? 0)}`
+    : `Downloading ${formatBytes(state.downloaded)}`;
 }
 
 /** In the top bar, next to the settings, while there is an update: opens "what's new". */
@@ -35,14 +35,14 @@ export function UpdateChip({ updates, onOpen }: { updates: Updates; onOpen: () =
   if (!info) return null;
   const label =
     state.phase === "downloading"
-      ? `updating ${state.total ? formatPercent(percent(state) ?? 0) : "…"}`
+      ? `Updating ${state.total ? formatPercent(percent(state) ?? 0) : "…"}`
       : state.phase === "installing"
-        ? "restarting…"
+        ? "Restarting…"
         : state.phase === "error"
-          ? "update failed"
-          : `v${info.version} available`;
+          ? "Update failed"
+          : `Update to ${info.version}`;
   return (
-    <button className={`chip update-chip ${state.phase === "error" ? "failed" : ""}`} onClick={onOpen} title={`What's new in byterush ${info.version}`}>
+    <button className={`chip update-chip ${state.phase === "error" ? "failed" : ""}`} onClick={onOpen} title={`What's new in Byterush ${info.version}`}>
       <Icon icon={state.phase === "error" ? Alert02Icon : ArrowUp02Icon} size={14} /> {label}
     </button>
   );
@@ -70,26 +70,26 @@ export function UpdateCard({ updates, version, onOpen }: CardProps) {
         tabIndex={0}
         onClick={onOpen}
         onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && e.target === e.currentTarget && (e.preventDefault(), onOpen())}
-        title="see what's new"
+        title="See what's new"
       >
         <div className="update-card-line">
           <span className="update-card-icon">
             <Icon icon={SparklesIcon} size={16} />
           </span>
           <div className="update-card-text">
-            <b>byterush {info.version} is out</b>
+            <b>Byterush {info.version} is out</b>
             <span className="muted">
-              you have {info.current_version}
-              {date && ` · released ${date}`}
-              {summary && ` · ${summary}`}
+              You have {info.current_version}
+              {date && `, released ${date}`}
+              {summary && `. ${summary}`}
             </span>
           </div>
           <div className="spacer" />
           <button className="btn ghost" onClick={(e) => (e.stopPropagation(), onOpen())}>
-            what's new
+            What's new
           </button>
           <button className="btn primary" disabled={busy} onClick={(e) => (e.stopPropagation(), install())}>
-            <Icon icon={ArrowUp02Icon} size={14} /> {failed ? "try again" : "update"}
+            <Icon icon={ArrowUp02Icon} size={14} /> {failed ? "Try again" : "Update"}
           </button>
         </div>
         {busy && (
@@ -98,19 +98,19 @@ export function UpdateCard({ updates, version, onOpen }: CardProps) {
             <span className="muted">{progressText(state)}</span>
           </div>
         )}
-        {failed && <p className="error-text">{failed}</p>}
+        {failed && <p className="error-text">{sentence(failed)}</p>}
       </div>
     );
   }
 
   const line =
     state.phase === "checking"
-      ? "checking for a new version…"
+      ? "Checking for a new version…"
       : state.phase === "current"
-        ? `up to date · checked ${formatDate(state.checkedAt)}`
+        ? `Up to date, checked ${formatDate(state.checkedAt)}`
         : state.phase === "error"
           ? ""
-          : "not checked yet";
+          : "Not checked yet";
   return (
     <div className="update-card">
       <div className="update-card-line">
@@ -118,12 +118,12 @@ export function UpdateCard({ updates, version, onOpen }: CardProps) {
           <Icon icon={state.phase === "error" ? Alert02Icon : CheckmarkCircle02Icon} size={16} />
         </span>
         <div className="update-card-text">
-          <b>byterush {version}</b>
-          {state.phase === "error" ? <span className="error-text">couldn't check for updates: {state.message}</span> : <span className="muted">{line}</span>}
+          <b>Byterush {version}</b>
+          {state.phase === "error" ? <span className="error-text">Couldn't check for updates: {state.message}</span> : <span className="muted">{line}</span>}
         </div>
         <div className="spacer" />
         <button className="btn" disabled={state.phase === "checking"} onClick={check}>
-          <Icon icon={Refresh01Icon} size={14} className={state.phase === "checking" ? "spinning" : undefined} /> {state.phase === "error" ? "try again" : "check now"}
+          <Icon icon={Refresh01Icon} size={14} className={state.phase === "checking" ? "spinning" : undefined} /> {state.phase === "error" ? "Try again" : "Check now"}
         </button>
       </div>
     </div>
@@ -144,13 +144,12 @@ export function WhatsNew({ updates, info, activeCount, resumeOnStartup, onClose 
   const { state, install } = updates;
   const busy = state.phase === "downloading" || state.phase === "installing";
   const failed = state.phase === "error" ? state.message : "";
-  const skipped = info.releases.length > 1 ? `${info.releases.length} releases since ${info.current_version}` : `you have ${info.current_version}`;
+  const skipped = info.releases.length > 1 ? `${info.releases.length} releases since ${info.current_version}` : `You have ${info.current_version}`;
   return (
-    <Modal title={`what's new in ${info.version}`} onClose={onClose} width={580}>
+    <Modal title={`What's new in ${info.version}`} onClose={onClose} width={580}>
       <div className="whats-new-head">
-        <b>byterush {info.version}</b>
         <span className="muted">
-          {releaseDate(info.date) && `released ${releaseDate(info.date)} · `}
+          {releaseDate(info.date) && `Released ${releaseDate(info.date)}. `}
           {skipped}
         </span>
       </div>
@@ -160,7 +159,7 @@ export function WhatsNew({ updates, info, activeCount, resumeOnStartup, onClose 
             {info.releases.length > 1 && (
               <h3>
                 {r.version}
-                {releaseDate(r.date) && <span className="muted"> · {releaseDate(r.date)}</span>}
+                {releaseDate(r.date) && <span className="muted">, {releaseDate(r.date)}</span>}
               </h3>
             )}
             <Notes markdown={r.notes} />
@@ -173,19 +172,19 @@ export function WhatsNew({ updates, info, activeCount, resumeOnStartup, onClose 
           <span className="muted">{progressText(state)}</span>
         </div>
       )}
-      {failed && <p className="error-text">{failed}</p>}
+      {failed && <p className="error-text">{sentence(failed)}</p>}
       <div className="modal-actions">
         <span className="hint">
           {activeCount > 0
             ? `${activeCount === 1 ? "1 download pauses" : `${activeCount} downloads pause`} for the restart${resumeOnStartup ? " and continue after it" : "; resume them after it"}.`
-            : "byterush closes, updates and opens again by itself."}
+            : "Byterush closes, updates and opens again by itself."}
         </span>
         <div className="spacer" />
         <button className="btn ghost" onClick={onClose}>
-          {busy ? "close" : "later"}
+          {busy ? "Close" : "Later"}
         </button>
         <button className="btn primary" disabled={busy} onClick={install}>
-          <Icon icon={ArrowUp02Icon} size={14} /> {busy ? "updating…" : failed ? "try again" : "update now"}
+          <Icon icon={ArrowUp02Icon} size={14} /> {busy ? "Updating…" : failed ? "Try again" : "Update now"}
         </button>
       </div>
     </Modal>

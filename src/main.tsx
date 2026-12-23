@@ -1,13 +1,8 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-// Latin only: the full set shipped 30 font files (Cyrillic, Vietnamese…) that nothing in the
-// interface uses; file names in other scripts fall back to the system's sans-serif font
-import "@fontsource/geist/latin-400.css";
-import "@fontsource/geist/latin-ext-400.css";
-import "@fontsource/geist/latin-500.css";
-import "@fontsource/geist/latin-ext-500.css";
-import "@fontsource/geist/latin-600.css";
-import "@fontsource/geist/latin-ext-600.css";
+// one variable file for every weight and width; the font's own style sheet lists the scripts it has,
+// and the web view loads only those on screen (names in others fall back to the system's font)
+import "@fontsource-variable/archivo/wdth.css";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import App from "./App";
 import { ConfirmWindow } from "./components/ConfirmWindow";

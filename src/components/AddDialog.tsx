@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { open } from "@tauri-apps/plugin-dialog";
 import { Alert02Icon, CheckmarkCircle02Icon, FolderOpenIcon, Link01Icon, ListViewIcon, Loading03Icon } from "@hugeicons/core-free-icons";
 import type { ProbeInfo, Settings } from "../api";
-import { api, expandBatch, formatBytes } from "../api";
-import { CategoryBadge, Icon } from "./icons";
+import { api, expandBatch, formatBytes, sentence } from "../api";
+import { FileTile, Icon } from "./icons";
 import { Modal } from "./Modal";
 
 interface Props {
@@ -120,37 +120,37 @@ export function AddDialog({ initialUrl, settings, onClose, onError, onAdded }: P
   const canSubmit = tab === "single" ? !!probe && !busy : batch.length > 0 && !busy;
 
   return (
-    <Modal title="new download" onClose={onClose} width={560}>
+    <Modal title="Add a download" onClose={onClose} width={560}>
       <div className="tabs">
         <button className={tab === "single" ? "active" : ""} onClick={() => setTab("single")}>
-          <Icon icon={Link01Icon} size={14} /> single link
+          <Icon icon={Link01Icon} size={14} /> Single link
         </button>
         <button className={tab === "batch" ? "active" : ""} onClick={() => setTab("batch")}>
-          <Icon icon={ListViewIcon} size={14} /> batch
+          <Icon icon={ListViewIcon} size={14} /> Batch
         </button>
       </div>
 
       {tab === "single" ? (
         <>
           <label className="field">
-            <span>address</span>
+            <span>Address</span>
             <input autoFocus value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://example.com/file.zip" spellCheck={false} />
           </label>
           <div className={`probe-card ${probe ? "ready" : ""}`}>
             {probing && (
               <div className="probe-state">
-                <Icon icon={Loading03Icon} size={15} className="spin" /> checking the link…
+                <Icon icon={Loading03Icon} size={15} className="spin" /> Checking the link…
               </div>
             )}
             {!probing && probeError && (
               <div className="probe-state error-text">
-                <Icon icon={Alert02Icon} size={15} /> {probeError}
+                <Icon icon={Alert02Icon} size={15} /> {sentence(probeError)}
               </div>
             )}
-            {!probing && !probe && !probeError && <div className="probe-state muted">file details appear once the link is checked</div>}
+            {!probing && !probe && !probeError && <div className="probe-state muted">File details appear once the link is checked</div>}
             {probe && !probing && (
               <>
-                <CategoryBadge category={probe.category} />
+                <FileTile name={fileName} category={probe.category} />
                 <div className="probe-info">
                   <input className="name-input" value={fileName} onChange={(e) => setFileName(e.target.value)} spellCheck={false} />
                   <div className="probe-meta">
@@ -158,7 +158,7 @@ export function AddDialog({ initialUrl, settings, onClose, onError, onAdded }: P
                     {probe.content_type && <span>{probe.content_type.split(";")[0]}</span>}
                     <span className={probe.resumable ? "ok" : "warn"}>
                       <Icon icon={probe.resumable ? CheckmarkCircle02Icon : Alert02Icon} size={13} />
-                      {probe.resumable ? "resumable" : "no resume · 1 connection"}
+                      {probe.resumable ? "Can resume" : "Can't resume, 1 connection"}
                     </span>
                   </div>
                 </div>
@@ -172,20 +172,20 @@ export function AddDialog({ initialUrl, settings, onClose, onError, onAdded }: P
             Use <code>*</code> where the number goes, e.g. <code>https://site.com/photos/img*.jpg</code>
           </p>
           <label className="field">
-            <span>address pattern</span>
+            <span>Address pattern</span>
             <input autoFocus value={pattern} onChange={(e) => setPattern(e.target.value)} placeholder="https://site.com/files/part*.zip" spellCheck={false} />
           </label>
           <div className="field-row">
             <label className="field">
-              <span>from</span>
+              <span>From</span>
               <input type="number" min={0} value={from} onChange={(e) => setFrom(+e.target.value)} />
             </label>
             <label className="field">
-              <span>to</span>
+              <span>To</span>
               <input type="number" min={0} value={to} onChange={(e) => setTo(+e.target.value)} />
             </label>
             <label className="field">
-              <span>digits</span>
+              <span>Digits</span>
               <input type="number" min={1} max={8} value={pad} onChange={(e) => setPad(+e.target.value)} />
             </label>
           </div>
@@ -197,10 +197,10 @@ export function AddDialog({ initialUrl, settings, onClose, onError, onAdded }: P
                     {u}
                   </div>
                 ))}
-                {batch.length > 3 && <div className="muted">… +{batch.length - 3} more</div>}
+                {batch.length > 3 && <div className="muted">and {batch.length - 3} more</div>}
               </>
             ) : (
-              <div className="muted">the pattern needs a * and a valid range</div>
+              <div className="muted">The pattern needs a * and a valid range</div>
             )}
           </div>
         </>
@@ -208,13 +208,13 @@ export function AddDialog({ initialUrl, settings, onClose, onError, onAdded }: P
 
       <div className="field-row">
         <label className="field grow">
-          <span>save to</span>
+          <span>Save to</span>
           <div className="input-with-button">
             <input
-              value={dir ? shortPath(dir) : tab === "batch" ? "category folder (auto)" : ""}
+              value={dir ? shortPath(dir) : tab === "batch" ? "Category folder (automatic)" : ""}
               title={dir}
               readOnly
-              placeholder="category folder (auto)"
+              placeholder="Category folder (automatic)"
               onClick={browse}
             />
             <button className="btn" onClick={browse}>
@@ -223,7 +223,7 @@ export function AddDialog({ initialUrl, settings, onClose, onError, onAdded }: P
           </div>
         </label>
         <label className="field">
-          <span>connections</span>
+          <span>Connections</span>
           <select value={connections} onChange={(e) => setConnections(+e.target.value)}>
             {CONNECTION_CHOICES.map((n) => (
               <option key={n} value={n}>
@@ -236,15 +236,15 @@ export function AddDialog({ initialUrl, settings, onClose, onError, onAdded }: P
 
       <div className="modal-actions">
         <button className="btn ghost" onClick={onClose}>
-          cancel
+          Cancel
         </button>
         <div className="spacer" />
         <button className="btn" disabled={!canSubmit} onClick={() => (tab === "single" ? submitSingle(false) : submitBatch(false))}>
-          later
+          Later
         </button>
         <button className="btn primary" disabled={!canSubmit} onClick={() => (tab === "single" ? submitSingle(true) : submitBatch(true))}>
           {busy ? <Icon icon={Loading03Icon} size={14} className="spin" /> : null}
-          {tab === "batch" && batch.length ? `download ${batch.length} files` : "download now"}
+          {tab === "batch" && batch.length ? `Download ${batch.length} files` : "Download now"}
         </button>
       </div>
     </Modal>
