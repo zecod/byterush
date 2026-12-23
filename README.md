@@ -28,10 +28,10 @@
 
 <p align="center">
   <a href="https://byterush.xyz/#demo">
-    <img src="docs/media/film.gif" width="860" alt="Real screen recordings: a click on a download in Chrome opens Byterush's New download window, 16 parts of the file fill side by side, then the same 917 MB file from archive.org runs in Chrome alone and in Chrome with Byterush, timed from the click. Byterush is done after 14.8 seconds, Chrome alone after 7 minutes 42.6 seconds: 31 times faster.">
+    <img src="docs/media/film.gif" width="860" alt="Real screen recordings: a click on a download in Chrome opens Byterush's New download window, 16 parts of the file fill side by side, then the same 917 MB file from archive.org runs in Chrome alone and in Chrome with Byterush, timed from the click. Byterush is done after 18.9 seconds, Chrome alone after 15 minutes 43.9 seconds: 50 times faster this time.">
   </a>
   <br>
-  <sub>▶ <a href="https://byterush.xyz/#demo">Watch the film</a> (46 s) · real screen recordings of 23 Dec 2026, one run each; Chrome's side is sped up once Byterush is done, as labelled</sub>
+  <sub>▶ <a href="https://byterush.xyz/#demo">Watch the film</a> (50 s) · real screen recordings of 23 Dec 2026, the middle one of three Byterush runs; Chrome's side is sped up once Byterush is done, as labelled</sub>
 </p>
 
 ## Why Byterush
